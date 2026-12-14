@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jarvis EPS" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Jarvis EPS — Assistant Multi-Agenda</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2640;
+      --border: #2c3e66;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #f59e0b;
+      --green: #10b981;
+      --orange: #f97316;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.4;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px var(--primary);
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      margin: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .btn-pense-bete {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1120;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .badge-count {
+      background: #0b1120;
+      color: #fbbf24;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    #statusBanner {
+      display: none;
+      background: rgba(239, 68, 68, 0.16);
+      border-bottom: 1px solid var(--red);
+      color: #fecaca;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #081226;
+      border-color: var(--primary);
+    }
+
+    .btn-green {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-red {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    input[type="text"], input[type="date"], select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #081226;
+      border-color: var(--primary);
+    }
+
+    .pill.active-amber {
+      background: var(--accent);
+      color: #081226;
+      border-color: var(--accent);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .tag-cours { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .tag-as { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .tag-ginette { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .tag-jour { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .tag-semaine { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .tag-mois { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+
+    .voice-bar {
+      background: linear-gradient(135deg, #13223d, #172a4a);
+      border: 1px solid #2b4c7e;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .voice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #334155;
+      border-radius: 24px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    input:checked + .slider {
+      background: var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .voice-controls {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      gap: 2px;
+      height: 12px;
+      align-items: flex-end;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .eq-bars.speaking span {
+      animation: eq 0.6s infinite alternate;
+    }
+
+    .eq-bars.speaking span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars.speaking span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eq {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+
+    .slot-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .slot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .slot-time {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.82rem;
+    }
+
+    .slot-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 2px 0;
+    }
+
+    .inter-course-box {
+      margin-top: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+    }
+
+    .student-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .student-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .student-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .grade-btns {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .g-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .g-btn.sel-N1 { background: var(--red); color: #fff; border-color: var(--red); }
+    .g-btn.sel-N2 { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .g-btn.sel-N3 { background: var(--primary); color: #081226; border-color: var(--primary); }
+    .g-btn.sel-N4 { background: var(--green); color: #081226; border-color: var(--green); }
+    .g-btn.sel-Abs { background: #64748b; color: #fff; border-color: #64748b; }
+    .g-btn.sel-Disp { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    .student-note-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .live-box {
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface));
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    .log-entry {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 0.83rem;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 600px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+      margin-bottom: 24px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .todo-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 1.15rem;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mic-active {
+      background: var(--red) !important;
+      color: #fff !important;
+      border-color: var(--red) !important;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="statusBanner"></div>
+
+<header>
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div>
+      <h1>JARVIS EPS</h1>
+      <span id="headerSubtitle">Multi-Agenda • Cours • AS • Ginette</span>
+    </div>
+  </div>
+  <button type="button" class="btn-pense-bete" id="openPenseBeteBtn">
+    <span>📌 Pense-bête</span>
+    <span class="badge-count" id="penseBeteBadge">0</span>
+  </button>
+</header>
+
+<main>
+  <section id="view-briefing" class="view active">
+    <div class="voice-bar">
+      <div class="voice-top">
+        <div>
+          <strong style="font-size:0.9rem;">🎙️ Briefing Vocal Jarvis</strong>
+          <div class="muted" id="voiceStatusLabel">Silencieux par défaut (activer à la demande)</div>
+        </div>
+        <label class="switch" aria-label="Activer le briefing vocal">
+          <input type="checkbox" id="voiceEnabledToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div id="voiceControlsArea" class="voice-controls" style="display:none;">
+        <button type="button" class="btn btn-primary btn-sm" id="speakBriefingBtn">▶ Écouter</button>
+        <button type="button" class="btn btn-sm" id="pauseBriefingBtn">⏸ Pause</button>
+        <button type="button" class="btn btn-sm" id="stopBriefingBtn">⏹ Stop</button>
+        <select id="voiceScopeSelect" style="width:auto; padding:5px 8px; font-size:0.78rem;">
+          <option value="all">Tout le briefing</option>
+          <option value="cours">Cours & Consignes N-1</option>
+          <option value="todos">Pense-bête Jour</option>
+        </select>
+        <select id="voiceRateSelect" style="width:auto; padding:5px 8px; font-size:0.78rem;">
+          <option value="0.95">0.95x</option>
+          <option value="1.05" selected>1.05x</option>
+          <option value="1.2">1.2x</option>
+        </select>
+        <select id="voiceSelect" style="width:auto; max-width:160px; padding:5px 8px; font-size:0.78rem;"></select>
+        <div class="eq-bars" id="eqBars"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">📅 Briefing & Calendrier Annuel</h2>
+        <span class="tag tag-cours" id="schoolPeriodTag">Période 2</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
+        <button type="button" class="btn btn-sm" id="prevDayBtn">◀</button>
+        <input type="date" id="selectedDateInput" />
+        <button type="button" class="btn btn-sm" id="nextDayBtn">▶</button>
+        <button type="button" class="btn btn-sm btn-primary" id="todayBtn">Auj.</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span class="muted" id="dayLabelFull">—</span>
+        <label style="font-size:0.8rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="holidayToggle" />
+          Jour férié / Vacances / Banalisé
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">⚡ Attentes & Séances du jour</h2>
+        <button type="button" class="btn btn-sm btn-primary" id="toggleAddSlotBtn">+ Créneau</button>
+      </div>
+
+      <div id="addSlotForm" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:12px; border:1px solid var(--border);">
+        <div class="row-2" style="margin-bottom:8px;">
+          <select id="newSlotScope">
+            <option value="cours">Cours Collège</option>
+            <option value="as">AS / Handball</option>
+            <option value="ginette">Ginette (CPGE)</option>
+          </select>
+          <input type="text" id="newSlotTime" placeholder="Ex: 10h00 - 12h00" />
+        </div>
+        <div class="row-2" style="margin-bottom:8px;">
+          <select id="newSlotClass"></select>
+          <input type="text" id="newSlotTitle" placeholder="Intitulé / APSA (ex: Escalade S3)" />
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="saveNewSlotBtn">Enregistrer le créneau</button>
+      </div>
+
+      <div id="dailySlotsContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">🔔 Pense-bête actif (Jour)</h2>
+        <button type="button" class="btn btn-sm" id="quickOpenTodoBtn">Tout voir</button>
+      </div>
+      <div id="dailyTodosPreview"></div>
+    </div>
+  </section>
+
+  <section id="view-classes" class="view">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">🏫 Classe & Séquence active</h2>
+        <button type="button" class="btn btn-sm btn-primary" id="toggleAddClassBtn">+ Classe</button>
+      </div>
+
+      <div id="addClassForm" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid var(--border);">
+        <input type="text" id="newClassName" placeholder="Nom (ex: 4e B, 3e SEGPA, AS Hand, Ginette XV)" style="margin-bottom:8px;" />
+        <input type="text" id="newClassStudents" placeholder="Prénoms séparés par virgules (ex: Léo, Maya, Noah, Inès)" style="margin-bottom:8px;" />
+        <button type="button" class="btn btn-primary btn-sm" id="saveNewClassBtn">Créer la classe</button>
+      </div>
+
+      <div class="row-2" style="margin-bottom:8px;">
+        <div>
+          <label class="muted">Classe / Groupe</label>
+          <select id="classSelect"></select>
+        </div>
+        <div>
+          <label class="muted">Séquence / Cycle</label>
+          <select id="sequenceSelect"></select>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <div style="flex:1; min-width:160px;">
+          <label class="muted">Séance</label>
+          <select id="sessionSelect"></select>
+        </div>
+        <button type="button" class="btn btn-sm" id="addSessionBtn" style="margin-top:18px;">+ Séance</button>
+        <button type="button" class="btn btn-sm" id="addSequenceBtn" style="margin-top:18px;">+ Séquence</button>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: rgba(245,158,11,0.5);">
+      <div class="card-header">
+        <h2 class="card-title">🔗 Lien Inter-Cours (Hérité N-1 → Séance actuelle)</h2>
+      </div>
+      <div id="inheritedNoteBox" class="inter-course-box" style="margin-top:0;">Aucune consigne précédente.</div>
+    </div>
+
+    <div class="card live-box">
+      <div class="card-header">
+        <h2 class="card-title">⏱️ Feedback Intra-Cours (Live)</h2>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="timer-display" id="liveTimerDisplay">00:00</span>
+          <button type="button" class="btn btn-sm btn-green" id="timerStartPauseBtn">▶</button>
+          <button type="button" class="btn btn-sm" id="timerResetBtn">↺</button>
+        </div>
+      </div>
+      <div class="pills" style="margin-bottom:8px;">
+        <button type="button" class="pill" data-preset="120">2 min</button>
+        <button type="button" class="pill" data-preset="300">5 min</button>
+        <button type="button" class="pill" data-preset="600">10 min</button>
+      </div>
+      <div class="pills" id="liveTagPills" style="margin-bottom:8px;">
+        <button type="button" class="pill active" data-tag="Consigne">Consigne</button>
+        <button type="button" class="pill" data-tag="Sécurité">Sécurité</button>
+        <button type="button" class="pill" data-tag="Matériel">Matériel</button>
+        <button type="button" class="pill" data-tag="Groupe">Dynamique</button>
+        <button type="button" class="pill" data-tag="N+1">À reprendre N+1</button>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="liveNoteInput" placeholder="Observation à chaud pendant le cours..." />
+        <button type="button" class="btn btn-red btn-sm" id="liveDictateBtn">🎙️</button>
+        <button type="button" class="btn btn-green btn-sm" id="liveAddBtn">+</button>
+      </div>
+      <div id="liveLogsList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">📊 Carnet Séance (iDoceo + Vocal)</h2>
+        <button type="button" class="btn btn-sm btn-amber" id="batchDictateBtn">🎙️ Dicter plusieurs élèves</button>
+      </div>
+      <p class="muted" style="margin-top:0;">
+        Astuce vocale rafale : dites par exemple <em>« Léo N4 très fluide, Maya N3 bon placement, Noah Abs »</em>.
+      </p>
+      <div id="batchDictateBox" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid var(--accent);">
+        <textarea id="batchTextInput" placeholder="Texte dicté ou tapé pour plusieurs élèves..."></textarea>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="applyBatchBtn">Ventiler sur les fiches</button>
+          <button type="button" class="btn btn-sm" id="closeBatchBtn">Fermer</button>
+        </div>
+      </div>
+      <div id="studentsGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">🚀 Bilan Fin de Cours → Séance N+1</h2>
+        <button type="button" class="btn btn-sm btn-red" id="nextSessionDictateBtn">🎙️ Dicter</button>
+      </div>
+      <textarea id="nextSessionNoteInput" placeholder="Ce qui doit remonter automatiquement au prochain cours (matériel, remédiation, élèves à revoir)..."></textarea>
+      <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="saveNextSessionNoteBtn">Propager vers N+1</button>
+        <button type="button" class="btn btn-amber btn-sm" id="promoteToTodoBtn">+ Envoyer aussi au Pense-bête</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-sequences" class="view">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">📈 Synthèse de Séquence & Alertes Élèves</h2>
+      </div>
+      <p class="muted">Vue consolidée des niveaux et observations cumulées sur la séquence sélectionnée.</p>
+      <div id="sequenceSummaryContainer"></div>
+    </div>
+  </section>
+
+  <section id="view-sync" class="view">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">💾 Stockage Local & Extension Sync</h2>
+      </div>
+      <p class="muted" id="storageEngineInfo">Moteur actif : détection...</p>
+      <p class="muted">
+        Architecture prête pour une future synchronisation cloud : toutes tes données vivent dans un document JSON versionné (<code>schemaVersion: 1</code>) avec horodatage <code>updatedAt</code>.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" class="btn btn-primary" id="exportJsonBtn">⬇️ Exporter sauvegarde JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          ⬆️ Importer JSON
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn btn-red" id="resetDemoBtn">Réinitialiser démo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="penseBeteModal">
+  <div class="modal">
+    <div class="card-header">
+      <h2 class="card-title">📌 Pense-bête Multi-Agenda</h2>
+      <button type="button" class="btn btn-sm" id="closePenseBeteBtn">✕</button>
+    </div>
+
+    <div style="margin-bottom:8px;">
+      <div class="muted" style="margin-bottom:4px;">Horizon temporel :</div>
+      <div class="pills" id="horizonFilters">
+        <button type="button" class="pill active-amber" data-horizon="all">Tous</button>
+        <button type="button" class="pill" data-horizon="jour">Jour</button>
+        <button type="button" class="pill" data-horizon="semaine">Semaine</button>
+        <button type="button" class="pill" data-horizon="mois">Mois</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <div class="muted" style="margin-bottom:4px;">Contexte :</div>
+      <div class="pills" id="contextFilters">
+        <button type="button" class="pill active" data-context="all">Tout</button>
+        <button type="button" class="pill" data-context="cours">Cours</button>
+        <button type="button" class="pill" data-context="as">AS</button>
+        <button type="button" class="pill" data-context="ginette">Ginette</button>
+      </div>
+    </div>
+
+    <div style="background:var(--bg); padding:10px; border-radius:12px; border:1px solid var(--border); margin-bottom:12px;">
+      <div class="row-2" style="margin-bottom:8px;">
+        <select id="newTodoHorizon">
+          <option value="jour">Horizon : Jour</option>
+          <option value="semaine">Horizon : Semaine</option>
+          <option value="mois">Horizon : Mois</option>
+        </select>
+        <select id="newTodoContext">
+          <option value="cours">Contexte : Cours</option>
+          <option value="as">Contexte : AS</option>
+          <option value="ginette">Contexte : Ginette</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="newTodoText" placeholder="Ajouter une attente ou un rappel..." />
+        <button type="button" class="btn btn-red btn-sm" id="dictateTodoBtn">🎙️</button>
+        <button type="button" class="btn btn-primary btn-sm" id="addTodoBtn">Ajouter</button>
+      </div>
+    </div>
+
+    <div id="todoListContainer"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button type="button" class="nav-btn active" data-view="briefing">
+    <span class="nav-icon">🌅</span>
+    <span>Briefing</span>
+  </button>
+  <button type="button" class="nav-btn" data-view="classes">
+    <span class="nav-icon">📋</span>
+    <span>Classes & Cours</span>
+  </button>
+  <button type="button" class="nav-btn" data-view="sequences">
+    <span class="nav-icon">📈</span>
+    <span>Bilans</span>
+  </button>
+  <button type="button" class="nav-btn" data-view="sync">
+    <span class="nav-icon">💾</span>
+    <span>Sauvegarde</span>
+  </button>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "jarvis_eps_state_v1";
+  let memoryFallback = null;
+  let activeStorageMode = "localStorage";
+
+  function showBanner(msg) {
+    const b = document.getElementById("statusBanner");
+    if (!b) return;
+    b.textContent = msg;
+    b.style.display = "block";
+  }
+
+  const storageAdapter = {
+    async load() {
+      try {
+        if (window.indexedDB) {
+          const data = await new Promise((resolve, reject) => {
+            const req = indexedDB.open("JarvisEPS_DB", 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains("state")) {
+                db.createObjectStore("state");
+              }
+            };
+            req.onsuccess = (e) => {
+              const db = e.target.result;
+              const tx = db.transaction("state", "readonly");
+              const getReq = tx.objectStore("state").get(STORAGE_KEY);
+              getReq.onsuccess = () => resolve(getReq.result || null);
+              getReq.onerror = () => reject(getReq.error);
+            };
+            req.onerror = () => reject(req.error);
+          });
+          if (data) {
+            activeStorageMode = "IndexedDB (local hors-ligne)";
+            return data;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          activeStorageMode = "localStorage (local hors-ligne)";
+          return JSON.parse(raw);
+        }
+      } catch (e) {}
+
+      activeStorageMode = memoryFallback ? "Mémoire temporaire" : "IndexedDB / localStorage prêt";
+      return memoryFallback;
+    },
+
+    async save(stateObj) {
+      stateObj.updatedAt = new Date().toISOString();
+      memoryFallback = stateObj;
+
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+        activeStorageMode = "localStorage + IndexedDB (local hors-ligne)";
+      } catch (e) {
+        activeStorageMode = "Mémoire temporaire (stockage navigateur restreint)";
+      }
+
+      try {
+        if (window.indexedDB) {
+          await new Promise((resolve, reject) => {
+            const req = indexedDB.open("JarvisEPS_DB", 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains("state")) {
+                db.createObjectStore("state");
+              }
+            };
+            req.onsuccess = (e) => {
+              const db = e.target.result;
+              const tx = db.transaction("state", "readwrite");
+              tx.objectStore("state").put(stateObj, STORAGE_KEY);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => reject(tx.error);
+            };
+            req.onerror = () => reject(req.error);
+          });
+        }
+      } catch (e) {}
+    }
+  };
+
+  function todayISO() {
+    const d = new Date();
+    const off = d.getTimezoneOffset();
+    const local = new Date(d.getTime() - off * 60000);
+    return local.toISOString().slice(0, 10);
+  }
+
+  function createDefaultState() {
+    const today = todayISO();
+    return {
+      schemaVersion: 1,
+      updatedAt: new Date().toISOString(),
+      settings: {
+        voiceEnabled: false,
+        voiceRate: 1.05,
+        voiceScope: "all",
+        voiceName: ""
+      },
+      holidays: [],
+      selectedDate: today,
+      activeClassId: "c1",
+      activeSequenceId: "seq1",
+      activeSessionIndex: 1,
+      classes: [
+        {
+          id: "c1",
+          name: "4e B — Collège",
+          students: [
+            { id: "s1", name: "Léo" },
+            { id: "s2", name: "Maya" },
+            { id: "s3", name: "Noah" },
+            { id: "s4", name: "Inès" },
+            { id: "s5", name: "Lucas" },
+            { id: "s6", name: "Chloé" }
+          ],
+          sequences: [
+            {
+              id: "seq1",
+              title: "Escalade — Sécurité & Projet",
+              sessions: [
+                {
+                  id: "ses1",
+                  label: "Séance 1 — Assurage & Nœud en 8",
+                  grades: { s1: "N3", s2: "N4", s3: "N2", s4: "N3", s5: "Abs", s6: "N3" },
+                  notes: { s3: "Revoir parade et freinage", s5: "Absent justificatif" },
+                  liveLogs: [],
+                  carryOverToNext: "Vérifier double nœud de sécurité pour Noah et intégrer Lucas sur l'atelier 1."
+                },
+                {
+                  id: "ses2",
+                  label: "Séance 2 — Voies cotées & Régulation",
+                  grades: { s1: "N3", s2: "N4", s3: "N3", s4: "N3", s5: "N2", s6: "N4" },
+                  notes: {},
+                  liveLogs: [],
+                  carryOverToNext: "Préparer fiches voies 5b/5c pour le groupe Léo/Maya/Chloé."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "c2",
+          name: "3e SEGPA — Collectif",
+          students: [
+            { id: "s10", name: "Enzo" },
+            { id: "s11", name: "Kylian" },
+            { id: "s12", name: "Sarah" },
+            { id: "s13", name: "Yanis" }
+          ],
+          sequences: [
+            {
+              id: "seq2",
+              title: "Handball — Jeu rapide",
+              sessions: [
+                {
+                  id: "ses21",
+                  label: "Séance 1 — Montée de balle",
+                  grades: { s10: "N3", s11: "N2", s12: "N3", s13: "N3" },
+                  notes: { s11: "Canaliser l'engagement" },
+                  liveLogs: [],
+                  carryOverToNext: "Installer 2 terrains réduits dès 8h25 + chasubles fluo."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "c3",
+          name: "Ginette — Rugby CPGE",
+          students: [
+            { id: "s20", name: "Arthur" },
+            { id: "s21", name: "Maxime" },
+            { id: "s22", name: "Camille" },
+            { id: "s23", name: "Louis" }
+          ],
+          sequences: [
+            {
+              id: "seq3",
+              title: "Rugby à 7 & 10 — Tournoi",
+              sessions: [
+                {
+                  id: "ses31",
+                  label: "Séance 1 — Rucks & Largeur",
+                  grades: { s20: "N4", s21: "N3", s22: "N4", s23: "N3" },
+                  notes: {},
+                  liveLogs: [],
+                  carryOverToNext: "Travailler les lancements sur touche réduite + point effectif tournoi."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      slotsByDate: {
+        [today]: [
+          { id: "sl1", scope: "cours", time: "08h30 - 10h25", classId: "c1", title: "Escalade — Séance 2" },
+          { id: "sl2", scope: "as", time: "12h45 - 13h45", classId: "c2", title: "AS Handball — Entraînement" },
+          { id: "sl3", scope: "ginette", time: "14h30 - 16h30", classId: "c3", title: "Rugby Ginette — Jeudi" }
+        ]
+      },
+      todos: [
+        { id: "t1", horizon: "jour", context: "cours", text: "Sortir 6 baudriers supplémentaires + vérifier mousquetons", done: false },
+        { id: "t2", horizon: "jour", context: "as", text: "Valider liste convocations rencontre mercredi", done: false },
+        { id: "t3", horizon: "semaine", context: "ginette", text: "Vérifier tailles maillots et dotations avant jeudi", done: false },
+        { id: "t4", horizon: "mois", context: "cours", text: "Boucler appréciations trimestrielles & bilans cycle", done: false }
+      ]
+    };
+  }
+
+  let state = null;
+  let todoFilterHorizon = "all";
+  let todoFilterContext = "all";
+  let selectedLiveTag = "Consigne";
+
+  function startVoiceDictation(buttonEl, onResultCallback) {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      const manual = window.prompt("Reconnaissance vocale non disponible sur ce navigateur. Saisis ton texte :");
+      if (manual && manual.trim()) onResultCallback(manual.trim());
+      return;
+    }
+    try {
+      const rec = new SpeechRec();
+      rec.lang = "fr-FR";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      if (buttonEl) buttonEl.classList.add("mic-active");
+
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        if (transcript) onResultCallback(transcript.trim());
+      };
+      rec.onerror = () => {
+        if (buttonEl) buttonEl.classList.remove("mic-active");
+      };
+      rec.onend = () => {
+        if (buttonEl) buttonEl.classList.remove("mic-active");
+      };
+      rec.start();
+    } catch (e) {
+      if (buttonEl) buttonEl.classList.remove("mic-active");
+      showBanner("Micro bloqué par les permissions du navigateur.");
+    }
+  }
+
+  function populateVoices() {
+    const sel = document.getElementById("voiceSelect");
+    if (!sel || !window.speechSynthesis) return;
+    const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("fr"));
+    sel.innerHTML = "";
+    if (voices.length === 0) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "Voix FR système";
+      sel.appendChild(opt);
+      return;
+    }
+    voices.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v.name;
+      opt.textContent = v.name.replace(/Microsoft |Google |Apple /g, "");
+      if (state && state.settings.voiceName === v.name) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function buildBriefingScript() {
+    const scope = state.settings.voiceScope || "all";
+    const dateStr = state.selectedDate;
+    const isHoliday = state.holidays.includes(dateStr);
+    const parts = ["Bonjour. Voici ton briefing Jarvis E P S."];
+
+    if (isHoliday) {
+      parts.push("La journée sélectionnée est marquée comme fériée ou banalisée.");
+    } else if (scope === "all" || scope === "cours") {
+      const slots = state.slotsByDate[dateStr] || [];
+      if (slots.length === 0) {
+        parts.push("Aucun créneau enregistré pour cette date.");
+      } else {
+        parts.push(`Tu as ${slots.length} créneau${slots.length > 1 ? "x" : ""} au programme.`);
+        slots.forEach(sl => {
+          const cls = state.classes.find(c => c.id === sl.classId);
+          let line = `${sl.time}, ${sl.title}`;
+          if (cls) {
+            line += ` avec ${cls.name}.`;
+            const carry = getLatestCarryOver(cls);
+            if (carry) line += ` Rappel séance précédente : ${carry}`;
+          }
+          parts.push(line);
+        });
+      }
+    }
+
+    if (scope === "all" || scope === "todos") {
+      const dayTodos = state.todos.filter(t => !t.done && t.horizon === "jour");
+      if (dayTodos.length > 0) {
+        parts.push(`Tu as ${dayTodos.length} point${dayTodos.length > 1 ? "s" : ""} pense-bête du jour : ` + dayTodos.map(t => t.text).join(". ") + ".");
+      } else {
+        parts.push("Ton pense-bête du jour est à jour.");
+      }
+    }
+
+    return parts.join(" ");
+  }
+
+  function speakBriefing() {
+    if (!state.settings.voiceEnabled) return;
+    if (!window.speechSynthesis) {
+      showBanner("Synthèse vocale non supportée sur ce navigateur.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(buildBriefingScript());
+    utter.lang = "fr-FR";
+    utter.rate = parseFloat(state.settings.voiceRate || 1.05);
+    const chosen = window.speechSynthesis.getVoices().find(v => v.name === state.settings.voiceName);
+    if (chosen) utter.voice = chosen;
+
+    const eq = document.getElementById("eqBars");
+    utter.onstart = () => eq && eq.classList.add("speaking");
+    utter.onend = () => eq && eq.classList.remove("speaking");
+    utter.onerror = () => eq && eq.classList.remove("speaking");
+    window.speechSynthesis.speak(utter);
+  }
+
+  function getActiveClass() {
+    return state.classes.find(c => c.id === state.activeClassId) || state.classes[0];
+  }
+
+  function getActiveSequence(cls) {
+    if (!cls) return null;
+    return cls.sequences.find(s => s.id === state.activeSequenceId) || cls.sequences[0];
+  }
+
+  function getLatestCarryOver(cls) {
+    if (!cls || !cls.sequences || cls.sequences.length === 0) return "";
+    const seq = cls.sequences[cls.sequences.length - 1];
+    for (let i = seq.sessions.length - 1; i >= 0; i--) {
+      if (seq.sessions[i].carryOverToNext && seq.sessions[i].carryOverToNext.trim()) {
+        return seq.sessions[i].carryOverToNext.trim();
+      }
+    }
+    return "";
+  }
+
+  function computeSchoolPeriod(isoDate) {
+    const m = parseInt(isoDate.slice(5, 7), 10);
+    if (m === 9 || m === 10) return "Période 1 (Automne)";
+    if (m === 11 || m === 12) return "Période 2 (Fin d'année)";
+    if (m === 1 || m === 2) return "Période 3 (Hiver)";
+    if (m === 3 || m === 4) return "Période 4 (Printemps)";
+    return "Période 5 (Fin d'année)";
+  }
+
+  function formatFullDate(isoDate) {
+    try {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    } catch (e) {
+      return isoDate;
+    }
+  }
+
+  function shiftDate(isoDate, deltaDays) {
+    const [y, m, d] = isoDate.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + deltaDays);
+    const off = dt.getTimezoneOffset();
+    return new Date(dt.getTime() - off * 60000).toISOString().slice(0, 10);
+  }
+
+  function renderAll() {
+    renderHeaderAndBadges();
+    renderVoiceBar();
+    renderBriefingView();
+    renderClassesView();
+    renderSequencesView();
+    renderSyncView();
+    renderPenseBeteModal();
+  }
+
+  function renderHeaderAndBadges() {
+    const activeCount = state.todos.filter(t => !t.done).length;
+    document.getElementById("penseBeteBadge").textContent = activeCount;
+  }
+
+  function renderVoiceBar() {
+    const toggle = document.getElementById("voiceEnabledToggle");
+    const area = document.getElementById("voiceControlsArea");
+    const lbl = document.getElementById("voiceStatusLabel");
+    toggle.checked = !!state.settings.voiceEnabled;
+    area.style.display = state.settings.voiceEnabled ? "flex" : "none";
+    lbl.textContent = state.settings.voiceEnabled
+      ? "Briefing vocal actif — prêt à lire ton programme"
+      : "Silencieux par défaut (activer à la demande)";
+    document.getElementById("voiceScopeSelect").value = state.settings.voiceScope || "all";
+    document.getElementById("voiceRateSelect").value = String(state.settings.voiceRate || 1.05);
+  }
+
+  function renderBriefingView() {
+    const d = state.selectedDate;
+    document.getElementById("selectedDateInput").value = d;
+    document.getElementById("dayLabelFull").textContent = formatFullDate(d);
+    document.getElementById("schoolPeriodTag").textContent = computeSchoolPeriod(d);
+    const isHoliday = state.holidays.includes(d);
+    document.getElementById("holidayToggle").checked = isHoliday;
+
+    const slotClsSel = document.getElementById("newSlotClass");
+    slotClsSel.innerHTML = state.classes.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+
+    const container = document.getElementById("dailySlotsContainer");
+    if (isHoliday) {
+      container.innerHTML = `<div class="muted" style="padding:10px; background:var(--bg); border-radius:10px;">🌴 Journée marquée comme vacances / fériée / banalisée.</div>`;
+    } else {
+      const slots = state.slotsByDate[d] || [];
+      if (slots.length === 0) {
+        container.innerHTML = `<div class="muted">Aucun créneau planifié ce jour. Clique sur <strong>+ Créneau</strong> pour en ajouter un.</div>`;
+      } else {
+        container.innerHTML = slots.map(sl => {
+          const cls = state.classes.find(c => c.id === sl.classId);
+          const carry = cls ? getLatestCarryOver(cls) : "";
+          const tagClass = sl.scope === "as" ? "tag-as" : sl.scope === "ginette" ? "tag-ginette" : "tag-cours";
+          const scopeLabel = sl.scope === "as" ? "AS" : sl.scope === "ginette" ? "Ginette" : "Cours";
+          return `
+            <div class="slot-item">
+              <div class="slot-top">
+                <div>
+                  <span class="tag ${tagClass}">${scopeLabel}</span>
+                  <span class="slot-time" style="margin-left:6px;">${sl.time}</span>
+                  <div class="slot-title">${sl.title} ${cls ? `• <span style="color:var(--primary)">${cls.name}</span>` : ""}</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  ${cls ? `<button type="button" class="btn btn-sm btn-green" data-open-live="${cls.id}">⏱️ Mode Live</button>` : ""}
+                  <button type="button" class="btn btn-sm btn-red" data-del-slot="${sl.id}">✕</button>
+                </div>
+              </div>
+              ${carry ? `<div class="inter-course-box"><strong>🔗 Retour séance précédente :</strong> ${carry}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    const dayTodos = state.todos.filter(t => !t.done && t.horizon === "jour");
+    const preview = document.getElementById("dailyTodosPreview");
+    if (dayTodos.length === 0) {
+      preview.innerHTML = `<div class="muted">Aucune attente urgente sur l'horizon Jour.</div>`;
+    } else {
+      preview.innerHTML = dayTodos.map(t => `
+        <div class="todo-item">
+          <input type="checkbox" data-toggle-todo="${t.id}" />
+          <div style="flex:1;">
+            <div>${t.text}</div>
+            <span class="tag tag-${t.context}">${t.context}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+  }
+
+  function renderClassesView() {
+    const clsSel = document.getElementById("classSelect");
+    clsSel.innerHTML = state.classes.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+    const cls = getActiveClass();
+    if (!cls) return;
+    state.activeClassId = cls.id;
+    clsSel.value = cls.id;
+
+    const seqSel = document.getElementById("sequenceSelect");
+    seqSel.innerHTML = cls.sequences.map(s => `<option value="${s.id}">${s.title}</option>`).join("");
+    const seq = getActiveSequence(cls);
+    if (!seq) return;
+    state.activeSequenceId = seq.id;
+    seqSel.value = seq.id;
+
+    const sesSel = document.getElementById("sessionSelect");
+    sesSel.innerHTML = seq.sessions.map((s, idx) => `<option value="${idx}">${s.label}</option>`).join("");
+    if (state.activeSessionIndex >= seq.sessions.length) state.activeSessionIndex = seq.sessions.length - 1;
+    if (state.activeSessionIndex < 0) state.activeSessionIndex = 0;
+    sesSel.value = String(state.activeSessionIndex);
+
+    const session = seq.sessions[state.activeSessionIndex];
+    const prevSession = state.activeSessionIndex > 0 ? seq.sessions[state.activeSessionIndex - 1] : null;
+
+    const inheritedBox = document.getElementById("inheritedNoteBox");
+    if (prevSession && prevSession.carryOverToNext && prevSession.carryOverToNext.trim()) {
+      inheritedBox.textContent = prevSession.carryOverToNext;
+    } else {
+      inheritedBox.textContent = "Aucune consigne héritée de la séance précédente (ou première séance de la séquence).";
+    }
+
+    document.getElementById("nextSessionNoteInput").value = session.carryOverToNext || "";
+
+    const logsList = document.getElementById("liveLogsList");
+    const logs = session.liveLogs || [];
+    logsList.innerHTML = logs.map((lg, i) => `
+      <div class="log-entry">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span><strong>[${lg.time}]</strong> <span class="tag tag-cours">${lg.tag}</span> ${lg.text}</span>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="btn btn-sm btn-amber" data-log-to-next="${i}" title="Envoyer vers N+1">→ N+1</button>
+            <button type="button" class="btn btn-sm" data-log-to-todo="${i}" title="Envoyer au pense-bête">📌</button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    const levels = ["N1", "N2", "N3", "N4", "Abs", "Disp"];
+    const grid = document.getElementById("studentsGrid");
+    grid.innerHTML = cls.students.map(st => {
+      const curGrade = (session.grades && session.grades[st.id]) || "";
+      const curNote = (session.notes && session.notes[st.id]) || "";
+      return `
+        <div class="student-row">
+          <div class="student-head">
+            <span class="student-name">${st.name}</span>
+            <div class="grade-btns">
+              ${levels.map(lv => `
+                <button type="button" class="g-btn ${curGrade === lv ? "sel-" + lv : ""}" data-student="${st.id}" data-grade="${lv}">${lv}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="student-note-row">
+            <input type="text" placeholder="Observation ${st.name}..." value="${curNote.replace(/"/g, "&quot;")}" data-student-note="${st.id}" />
+            <button type="button" class="btn btn-sm btn-red" data-dictate-student="${st.id}">🎙️</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderSequencesView() {
+    const cls = getActiveClass();
+    const seq = getActiveSequence(cls);
+    const box = document.getElementById("sequenceSummaryContainer");
+    if (!cls || !seq) {
+      box.innerHTML = "<div class='muted'>Aucune séquence active.</div>";
+      return;
+    }
+    box.innerHTML = `
+      <h3 style="margin:0 0 10px 0; font-size:0.95rem;">${cls.name} — ${seq.title}</h3>
+      ${cls.students.map(st => {
+        const trail = seq.sessions.map((ses, idx) => {
+          const g = (ses.grades && ses.grades[st.id]) || "—";
+          const n = (ses.notes && ses.notes[st.id]) ? ` (${ses.notes[st.id]})` : "";
+          return `S${idx + 1}: <strong>${g}</strong>${n}`;
+        }).join(" • ");
+        return `<div class="student-row"><strong>${st.name}</strong><div class="muted" style="margin-top:4px;">${trail}</div></div>`;
+      }).join("")}
+    `;
+  }
+
+  function renderSyncView() {
+    document.getElementById("storageEngineInfo").textContent =
+      `Moteur actif : ${activeStorageMode} • Dernière sauvegarde : ${new Date(state.updatedAt).toLocaleString("fr-FR")}`;
+  }
+
+  function renderPenseBeteModal() {
+    const list = document.getElementById("todoListContainer");
+    const filtered = state.todos.filter(t => {
+      if (t.done) return false;
+      if (todoFilterHorizon !== "all" && t.horizon !== todoFilterHorizon) return false;
+      if (todoFilterContext !== "all" && t.context !== todoFilterContext) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="muted" style="text-align:center; padding:16px;">Aucune attente active pour ce filtre.</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(t => `
+      <div class="todo-item">
+        <input type="checkbox" data-toggle-todo="${t.id}" />
+        <div style="flex:1;">
+          <div style="font-weight:600; font-size:0.9rem;">${t.text}</div>
+          <div style="margin-top:4px; display:flex; gap:6px;">
+            <span class="tag tag-${t.horizon}">${t.horizon}</span>
+            <span class="tag tag-${t.context}">${t.context}</span>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  let timerSeconds = 0;
+  let timerCountdown = false;
+  let timerInterval = null;
+
+  function formatTimer(sec) {
+    const s = Math.max(0, sec);
+    const mm = String(Math.floor(s / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    return `${mm}:${ss}`;
+  }
+
+  function updateTimerUI() {
+    document.getElementById("liveTimerDisplay").textContent = formatTimer(timerSeconds);
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById("timerStartPauseBtn");
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = "▶";
+    } else {
+      btn.textContent = "⏸";
+      timerInterval = setInterval(() => {
+        if (timerCountdown) {
+          timerSeconds--;
+          if (timerSeconds <= 0) {
+            timerSeconds = 0;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "▶";
+          }
+        } else {
+          timerSeconds++;
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-view");
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        const viewEl = document.getElementById("view-" + target);
+        if (viewEl) viewEl.classList.add("active");
+        renderAll();
+      });
+    });
+
+    document.getElementById("openPenseBeteBtn").addEventListener("click", () => {
+      document.getElementById("penseBeteModal").classList.add("open");
+      renderPenseBeteModal();
+    });
+    document.getElementById("quickOpenTodoBtn").addEventListener("click", () => {
+      document.getElementById("penseBeteModal").classList.add("open");
+      renderPenseBeteModal();
+    });
+    document.getElementById("closePenseBeteBtn").addEventListener("click", () => {
+      document.getElementById("penseBeteModal").classList.remove("open");
+    });
+
+    document.querySelectorAll("#horizonFilters .pill").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll("#horizonFilters .pill").forEach(x => x.classList.remove("active-amber"));
+        p.classList.add("active-amber");
+        todoFilterHorizon = p.getAttribute("data-horizon");
+        renderPenseBeteModal();
+      });
+    });
+
+    document.querySelectorAll("#contextFilters .pill").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll("#contextFilters .pill").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+        todoFilterContext = p.getAttribute("data-context");
+        renderPenseBeteModal();
+      });
+    });
+
+    document.getElementById("addTodoBtn").addEventListener("click", async () => {
+      const inp = document.getElementById("newTodoText");
+      const text = inp.value.trim();
+      if (!text) return;
+      state.todos.unshift({
+        id: "t_" + Date.now(),
+        horizon: document.getElementById("newTodoHorizon").value,
+        context: document.getElementById("newTodoContext").value,
+        text,
+        done: false
+      });
+      inp.value = "";
+      await storageAdapter.save(state);
+      renderAll();
+    });
+
+    document.getElementById("dictateTodoBtn").addEventListener("click", (e) => {
+      startVoiceDictation(e.currentTarget, (txt) => {
+        document.getElementById("newTodoText").value = txt;
+      });
+    });
+
+    document.body.addEventListener("change", async (e) => {
+      const todoId = e.target.getAttribute("data-toggle-todo");
+      if (todoId) {
+        const item = state.todos.find(t => t.id === todoId);
+        if (item) {
+          item.done = e.target.checked;
+          await storageAdapter.save(state);
+          renderAll();
+        }
+      }
+    });
+
+    document.getElementById("voiceEnabledToggle").addEventListener("change", async (e) => {
+      state.settings.voiceEnabled = e.target.checked;
+      if (!e.target.checked && window.speechSynthesis) window.speechSynthesis.cancel();
+      await storageAdapter.save(state);
+      renderVoiceBar();
+    });
+
+    document.getElementById("speakBriefingBtn").addEventListener("click", speakBriefing);
+    document.getElementById("pauseBriefingBtn").addEventListener("click", () => {
+      if (!window.speechSynthesis) return;
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      else window.speechSynthesis.pause();
+    });
+    document.getElementById("stopBriefingBtn").addEventListener("click", () => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      document.getElementById("eqBars").classList.remove("speaking");
+    });
+    document.getElementById("voiceScopeSelect").addEventListener("change", async (e) => {
+      state.settings.voiceScope = e.target.value;
+      await storageAdapter.save(state);
+    });
+    document.getElementById("voiceRateSelect").addEventListener("change", async (e) => {
+      state.settings.voiceRate = parseFloat(e.target.value);
+      await storageAdapter.save(state);
+    });
+    document.getElementById("voiceSelect").addEventListener("change", async (e) => {
+      state.settings.voiceName = e.target.value;
+      await storageAdapter.save(state);
+    });
+
+    document.getElementById("selectedDateInput").addEventListener("change", async (e) => {
+      if (e.target.value) {
+        state.selectedDate = e.target.value;
+        await storageAdapter.save(state);
+        renderBriefingView();
+      }
+    });
+    document.getElementById("prevDayBtn").addEventListener("click", async () => {
+      state.selectedDate = shiftDate(state.selectedDate, -1);
+      await storageAdapter.save(state);
+      renderBriefingView();
+    });
+    document.getElementById("nextDayBtn").addEventListener("click", async () => {
+      state.selectedDate = shiftDate(state.selectedDate, 1);
+      await storageAdapter.save(state);
+      renderBriefingView();
+    });
+    document.getElementById("todayBtn").addEventListener("click", async () => {
+      state.selectedDate = todayISO();
+      await storageAdapter.save(state);
+      renderBriefingView();
+    });
+    document.getElementById("holidayToggle").addEventListener("change", async (e) => {
+      const d = state.selectedDate;
+      if (e.target.checked && !state.holidays.includes(d)) state.holidays.push(d);
+      if (!e.target.checked) state.holidays = state.holidays.filter(x => x !== d);
+      await storageAdapter.save(state);
+      renderBriefingView();
+    });
+
+    document.getElementById("toggleAddSlotBtn").addEventListener("click", () => {
+      const f = document.getElementById("addSlotForm");
+      f.style.display = f.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("saveNewSlotBtn").addEventListener("click", async () => {
+      const d = state.selectedDate;
+      if (!state.slotsByDate[d]) state.slotsByDate[d] = [];
+      state.slotsByDate[d].push({
+        id: "sl_" + Date.now(),
+        scope: document.getElementById("newSlotScope").value,
+        time: document.getElementById("newSlotTime").value.trim() || "08h30 - 10h00",
+        classId: document.getElementById("newSlotClass").value,
+        title: document.getElementById("newSlotTitle").value.trim() || "Séance EPS"
+      });
+      document.getElementById("newSlotTitle").value = "";
+      document.getElementById("addSlotForm").style.display = "none";
+      await storageAdapter.save(state);
+      renderBriefingView();
+    });
+
+    document.getElementById("dailySlotsContainer").addEventListener("click", async (e) => {
+      const delId = e.target.getAttribute("data-del-slot");
+      if (delId) {
+        const d = state.selectedDate;
+        state.slotsByDate[d] = (state.slotsByDate[d] || []).filter(s => s.id !== delId);
+        await storageAdapter.save(state);
+        renderBriefingView();
+        return;
+      }
+      const liveClsId = e.target.getAttribute("data-open-live");
+      if (liveClsId) {
+        state.activeClassId = liveClsId;
+        const cls = getActiveClass();
+        if (cls && cls.sequences.length > 0) {
+          const seq = cls.sequences[cls.sequences.length - 1];
+          state.activeSequenceId = seq.id;
+          state.activeSessionIndex = Math.max(0, seq.sessions.length - 1);
+        }
+        await storageAdapter.save(state);
+        document.querySelector('.nav-btn[data-view="classes"]').click();
+      }
+    });
+
+    document.getElementById("toggleAddClassBtn").addEventListener("click", () => {
+      const f = document.getElementById("addClassForm");
+      f.style.display = f.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("saveNewClassBtn").addEventListener("click", async () => {
+      const name = document.getElementById("newClassName").value.trim();
+      if (!name) return;
+      const names = document.getElementById("newClassStudents").value
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+      const students = (names.length ? names : ["Élève 1", "Élève 2", "Élève 3"]).map((n, i) => ({
+        id: "st_" + Date.now() + "_" + i,
+        name: n
+      }));
+      const newCls = {
+        id: "cls_" + Date.now(),
+        name,
+        students,
+        sequences: [
+          {
+            id: "seq_" + Date.now(),
+            title: "Séquence 1",
+            sessions: [
+              { id: "ses_" + Date.now(), label: "Séance 1", grades: {}, notes: {}, liveLogs: [], carryOverToNext: "" }
+            ]
+          }
+        ]
+      };
+      state.classes.push(newCls);
+      state.activeClassId = newCls.id;
+      state.activeSequenceId = newCls.sequences[0].id;
+      state.activeSessionIndex = 0;
+      document.getElementById("newClassName").value = "";
+      document.getElementById("newClassStudents").value = "";
+      document.getElementById("addClassForm").style.display = "none";
+      await storageAdapter.save(state);
+      renderClassesView();
+    });
+
+    document.getElementById("classSelect").addEventListener("change", async (e) => {
+      state.activeClassId = e.target.value;
+      const cls = getActiveClass();
+      if (cls && cls.sequences[0]) {
+        state.activeSequenceId = cls.sequences[0].id;
+        state.activeSessionIndex = 0;
+      }
+      await storageAdapter.save(state);
+      renderClassesView();
+    });
+
+    document.getElementById("sequenceSelect").addEventListener("change", async (e) => {
+      state.activeSequenceId = e.target.value;
+      state.activeSessionIndex = 0;
+      await storageAdapter.save(state);
+      renderClassesView();
+    });
+
+    document.getElementById("sessionSelect").addEventListener("change", async (e) => {
+      state.activeSessionIndex = parseInt(e.target.value, 10) || 0;
+      await storageAdapter.save(state);
+      renderClassesView();
+    });
+
+    document.getElementById("addSequenceBtn").addEventListener("click", async () => {
+      const title = window.prompt("Nom de la nouvelle séquence (ex: Badminton — Simple) :");
+      if (!title || !title.trim()) return;
+      const cls = getActiveClass();
+      const newSeq = {
+        id: "seq_" + Date.now(),
+        title: title.trim(),
+        sessions: [
+          { id: "ses_" + Date.now(), label: "Séance 1", grades: {}, notes: {}, liveLogs: [], carryOverToNext: "" }
+        ]
+      };
+      cls.sequences.push(newSeq);
+      state.activeSequenceId = newSeq.id;
+      state.activeSessionIndex = 0;
+      await storageAdapter.save(state);
+      renderClassesView();
+    });
+
+    document.getElementById("addSessionBtn").addEventListener("click", async () => {
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const num = seq.sessions.length + 1;
+      const label = window.prompt("Intitulé de la séance :", `Séance ${num}`);
+      if (!label || !label.trim()) return;
+      seq.sessions.push({
+        id: "ses_" + Date.now(),
+        label: label.trim(),
+        grades: {},
+        notes: {},
+        liveLogs: [],
+        carryOverToNext: ""
+      });
+      state.activeSessionIndex = seq.sessions.length - 1;
+      await storageAdapter.save(state);
+      renderClassesView();
+    });
+
+    document.getElementById("timerStartPauseBtn").addEventListener("click", toggleTimer);
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("timerStartPauseBtn").textContent = "▶";
+      }
+      timerSeconds = 0;
+      timerCountdown = false;
+      updateTimerUI();
+    });
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        timerSeconds = parseInt(btn.getAttribute("data-preset"), 10);
+        timerCountdown = true;
+        updateTimerUI();
+      });
+    });
+    document.querySelectorAll("#liveTagPills .pill").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll("#liveTagPills .pill").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+        selectedLiveTag = p.getAttribute("data-tag");
+      });
+    });
+
+    async function addLiveLogEntry(text) {
+      if (!text) return;
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const ses = seq.sessions[state.activeSessionIndex];
+      if (!ses.liveLogs) ses.liveLogs = [];
+      const now = new Date();
+      const hhmm = now.toTimeString().slice(0, 5);
+      ses.liveLogs.unshift({ time: hhmm, tag: selectedLiveTag, text });
+      await storageAdapter.save(state);
+      renderClassesView();
+    }
+
+    document.getElementById("liveAddBtn").addEventListener("click", () => {
+      const inp = document.getElementById("liveNoteInput");
+      addLiveLogEntry(inp.value.trim());
+      inp.value = "";
+    });
+    document.getElementById("liveDictateBtn").addEventListener("click", (e) => {
+      startVoiceDictation(e.currentTarget, (txt) => addLiveLogEntry(txt));
+    });
+
+    document.getElementById("liveLogsList").addEventListener("click", async (e) => {
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const ses = seq.sessions[state.activeSessionIndex];
+      const nextIdx = e.target.getAttribute("data-log-to-next");
+      if (nextIdx !== null) {
+        const item = ses.liveLogs[parseInt(nextIdx, 10)];
+        if (item) {
+          ses.carryOverToNext = (ses.carryOverToNext ? ses.carryOverToNext + " | " : "") + `[${item.tag}] ${item.text}`;
+          await storageAdapter.save(state);
+          renderClassesView();
+        }
+      }
+      const todoIdx = e.target.getAttribute("data-log-to-todo");
+      if (todoIdx !== null) {
+        const item = ses.liveLogs[parseInt(todoIdx, 10)];
+        if (item) {
+          state.todos.unshift({
+            id: "t_" + Date.now(),
+            horizon: "jour",
+            context: "cours",
+            text: `${cls.name} — ${item.text}`,
+            done: false
+          });
+          await storageAdapter.save(state);
+          renderHeaderAndBadges();
+        }
+      }
+    });
+
+    document.getElementById("studentsGrid").addEventListener("click", async (e) => {
+      const stId = e.target.getAttribute("data-student");
+      const grade = e.target.getAttribute("data-grade");
+      if (stId && grade) {
+        const cls = getActiveClass();
+        const seq = getActiveSequence(cls);
+        const ses = seq.sessions[state.activeSessionIndex];
+        if (!ses.grades) ses.grades = {};
+        ses.grades[stId] = ses.grades[stId] === grade ? "" : grade;
+        await storageAdapter.save(state);
+        renderClassesView();
+        return;
+      }
+
+      const dicStId = e.target.getAttribute("data-dictate-student");
+      if (dicStId) {
+        startVoiceDictation(e.currentTarget, async (txt) => {
+          const cls = getActiveClass();
+          const seq = getActiveSequence(cls);
+          const ses = seq.sessions[state.activeSessionIndex];
+          if (!ses.notes) ses.notes = {};
+          ses.notes[dicStId] = (ses.notes[dicStId] ? ses.notes[dicStId] + " ; " : "") + txt;
+          await storageAdapter.save(state);
+          renderClassesView();
+        });
+      }
+    });
+
+    document.getElementById("studentsGrid").addEventListener("change", async (e) => {
+      const stId = e.target.getAttribute("data-student-note");
+      if (stId) {
+        const cls = getActiveClass();
+        const seq = getActiveSequence(cls);
+        const ses = seq.sessions[state.activeSessionIndex];
+        if (!ses.notes) ses.notes = {};
+        ses.notes[stId] = e.target.value;
+        await storageAdapter.save(state);
+      }
+    });
+
+    document.getElementById("batchDictateBtn").addEventListener("click", (e) => {
+      const box = document.getElementById("batchDictateBox");
+      box.style.display = "block";
+      startVoiceDictation(e.currentTarget, (txt) => {
+        document.getElementById("batchTextInput").value = txt;
+      });
+    });
+    document.getElementById("closeBatchBtn").addEventListener("click", () => {
+      document.getElementById("batchDictateBox").style.display = "none";
+    });
+    document.getElementById("applyBatchBtn").addEventListener("click", async () => {
+      const raw = document.getElementById("batchTextInput").value.trim();
+      if (!raw) return;
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const ses = seq.sessions[state.activeSessionIndex];
+      if (!ses.grades) ses.grades = {};
+      if (!ses.notes) ses.notes = {};
+
+      const lower = raw.toLowerCase();
+      const positions = [];
+      cls.students.forEach(st => {
+        const idx = lower.indexOf(st.name.toLowerCase());
+        if (idx !== -1) positions.push({ st, idx });
+      });
+      positions.sort((a, b) => a.idx - b.idx);
+
+      positions.forEach((pos, i) => {
+        const end = i + 1 < positions.length ? positions[i + 1].idx : raw.length;
+        let segment = raw.slice(pos.idx + pos.st.name.length, end).replace(/^[,:\-\s]+|[,;\s]+$/g, "");
+        const gradeMatch = segment.match(/\b(N1|N2|N3|N4|Abs|Disp|niveau\s*[1-4])\b/i);
+        if (gradeMatch) {
+          let g = gradeMatch[1].toUpperCase().replace(/\s+/g, "");
+          if (g.startsWith("NIVEAU")) g = "N" + g.slice(-1);
+          if (g === "ABS") g = "Abs";
+          if (g === "DISP") g = "Disp";
+          ses.grades[pos.st.id] = g;
+          segment = segment.replace(gradeMatch[0], "").replace(/^[,:\-\s]+/, "").trim();
+        }
+        if (segment) {
+          ses.notes[pos.st.id] = (ses.notes[pos.st.id] ? ses.notes[pos.st.id] + " ; " : "") + segment;
+        }
+      });
+
+      document.getElementById("batchTextInput").value = "";
+      document.getElementById("batchDictateBox").style.display = "none";
+      await storageAdapter.save(state);
+      renderClassesView();
+    });
+
+    document.getElementById("nextSessionDictateBtn").addEventListener("click", (e) => {
+      startVoiceDictation(e.currentTarget, (txt) => {
+        const area = document.getElementById("nextSessionNoteInput");
+        area.value = (area.value ? area.value + " " : "") + txt;
+      });
+    });
+    document.getElementById("saveNextSessionNoteBtn").addEventListener("click", async () => {
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const ses = seq.sessions[state.activeSessionIndex];
+      ses.carryOverToNext = document.getElementById("nextSessionNoteInput").value.trim();
+      await storageAdapter.save(state);
+      renderBriefingView();
+    });
+    document.getElementById("promoteToTodoBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("nextSessionNoteInput").value.trim();
+      if (!txt) return;
+      const cls = getActiveClass();
+      state.todos.unshift({
+        id: "t_" + Date.now(),
+        horizon: "jour",
+        context: "cours",
+        text: `${cls.name} — ${txt}`,
+        done: false
+      });
+      await storageAdapter.save(state);
+      renderAll();
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `jarvis-eps-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.classes && parsed.todos) {
+            state = parsed;
+            await storageAdapter.save(state);
+            renderAll();
+          } else {
+            showBanner("Fichier JSON invalide.");
+          }
+        } catch (err) {
+          showBanner("Erreur de lecture du fichier JSON.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", async () => {
+      state = createDefaultState();
+      await storageAdapter.save(state);
+      renderAll();
+    });
+  }
+
+  async function init() {
+    try {
+      const loaded = await storageAdapter.load();
+      state = loaded || createDefaultState();
+      if (!loaded) await storageAdapter.save(state);
+
+      if (window.speechSynthesis) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+
+      bindEvents();
+      renderAll();
+    } catch (err) {
+      showBanner("Erreur d'initialisation : " + (err && err.message ? err.message : err));
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
