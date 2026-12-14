@@ -5,17 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Jarvis EPS" />
+  <meta name="apple-mobile-web-app-title" content="Assistant EPS" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Jarvis EPS — Espace Professionnel</title>
+  <title>Assistant EPS — Gestion & Suivi</title>
   <style>
     :root {
       --bg: #0f172a;
-      --surface: #162033;
-      --surface-2: #1e2b45;
-      --surface-3: #273757;
-      --border: #334669;
-      --text: #f1f5f9;
+      --surface: #1e293b;
+      --surface-2: #263349;
+      --border: #334155;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #38bdf8;
       --accent: #f59e0b;
@@ -38,105 +37,95 @@
       color: var(--text);
       padding-bottom: 84px;
       line-height: 1.45;
+      font-size: 15px;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 11px 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--primary);
-    }
-
     .brand h1 {
-      font-size: 1rem;
+      font-size: 1.05rem;
       margin: 0;
+      font-weight: 700;
       letter-spacing: 0.2px;
     }
 
     .brand span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
-    .btn-memo {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--accent);
+    .btn-memo-top {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
       border-radius: 999px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       font-weight: 700;
-      font-size: 0.82rem;
-      display: inline-flex;
+      font-size: 0.84rem;
+      display: flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
     }
 
-    .badge-count {
-      background: var(--accent);
-      color: #0f172a;
+    .badge {
+      background: #0f172a;
+      color: #fbbf24;
       border-radius: 999px;
       padding: 1px 7px;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 800;
     }
 
-    #statusBanner {
-      display: none;
-      background: rgba(239, 68, 68, 0.16);
-      border-bottom: 1px solid var(--red);
-      color: #fecaca;
-      padding: 8px 16px;
-      font-size: 0.8rem;
-    }
-
-    /* Undo toast */
+    /* Undo Toast */
     #undoToast {
       display: none;
       position: fixed;
       bottom: 76px;
-      left: 14px;
-      right: 14px;
-      z-index: 80;
-      max-width: 780px;
+      left: 12px;
+      right: 12px;
+      max-width: 560px;
       margin: 0 auto;
-      background: var(--surface-3);
+      z-index: 70;
+      background: #020617;
       border: 1px solid var(--accent);
+      color: var(--text);
       border-radius: 12px;
       padding: 10px 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    #undoToast.visible {
+    #undoToast.show {
       display: flex;
     }
 
+    #statusBanner {
+      display: none;
+      background: rgba(239, 68, 68, 0.2);
+      border-bottom: 1px solid var(--red);
+      color: #fecaca;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+    }
+
     main {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 14px;
     }
@@ -153,7 +142,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 15px;
       margin-bottom: 14px;
     }
 
@@ -162,12 +151,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 700;
       margin: 0;
     }
@@ -187,7 +176,7 @@
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 8px 12px;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -207,15 +196,15 @@
     }
 
     .btn-green {
-      background: rgba(16, 185, 129, 0.16);
+      background: rgba(16, 185, 129, 0.18);
       color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.4);
+      border-color: rgba(16, 185, 129, 0.45);
     }
 
     .btn-amber {
-      background: rgba(245, 158, 11, 0.16);
+      background: rgba(245, 158, 11, 0.18);
       color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.4);
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .btn-red {
@@ -225,8 +214,8 @@
     }
 
     .btn-sm {
-      padding: 5px 9px;
-      font-size: 0.77rem;
+      padding: 5px 10px;
+      font-size: 0.78rem;
       border-radius: 8px;
     }
 
@@ -236,13 +225,13 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 0.86rem;
+      padding: 9px 11px;
+      font-size: 0.88rem;
     }
 
     textarea {
       resize: vertical;
-      min-height: 66px;
+      min-height: 70px;
     }
 
     .pills {
@@ -256,8 +245,8 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.77rem;
+      padding: 5px 12px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -278,39 +267,51 @@
       display: inline-block;
       padding: 2px 8px;
       border-radius: 6px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
     }
 
-    .tag-cours { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
-    .tag-as { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
-    .tag-divers { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
-    .tag-jour { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
-    .tag-semaine { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-    .tag-mois { background: rgba(56, 189, 248, 0.16); color: #93c5fd; }
+    .tag-cours { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .tag-as { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .tag-divers { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .tag-jour { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .tag-semaine { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .tag-mois { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
 
-    /* Voice briefing bar */
-    .voice-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .voice-top {
+    /* Sub-tabs inside views for cleaner segmentation */
+    .subtabs {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
     }
 
+    .subtab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #081226;
+      border-color: var(--primary);
+    }
+
+    /* Switch */
     .switch {
       position: relative;
       display: inline-block;
-      width: 42px;
-      height: 22px;
+      width: 44px;
+      height: 24px;
     }
 
     .switch input {
@@ -323,16 +324,16 @@
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background: #334155;
-      border-radius: 22px;
+      background: #475569;
+      border-radius: 24px;
       transition: 0.2s;
     }
 
     .slider:before {
       position: absolute;
       content: "";
-      height: 16px;
-      width: 16px;
+      height: 18px;
+      width: 18px;
       left: 3px;
       bottom: 3px;
       background: white;
@@ -348,63 +349,22 @@
       transform: translateX(20px);
     }
 
-    .voice-controls {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .slot-item, .memo-item, .student-row, .list-row {
+    /* Slot & Student rows */
+    .item-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      padding: 11px;
+      margin-bottom: 9px;
     }
 
-    .slot-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .slot-time {
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 0.8rem;
-    }
-
-    .slot-title {
-      font-weight: 700;
-      font-size: 0.94rem;
-      margin: 2px 0;
-    }
-
-    .carry-box {
+    .inter-course-box {
       margin-top: 8px;
-      background: rgba(245, 158, 11, 0.1);
+      background: rgba(245, 158, 11, 0.12);
       border-left: 3px solid var(--accent);
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 6px;
-      font-size: 0.82rem;
-    }
-
-    .student-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .student-name {
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.83rem;
     }
 
     .grade-btns {
@@ -418,8 +378,8 @@
       background: var(--bg);
       color: var(--muted);
       border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 0.74rem;
+      padding: 5px 9px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -430,33 +390,17 @@
     .g-btn.sel-N4 { background: var(--green); color: #081226; border-color: var(--green); }
     .g-btn.sel-Abs { background: #64748b; color: #fff; border-color: #64748b; }
     .g-btn.sel-Disp { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .g-btn.sel-P { background: var(--green); color: #081226; border-color: var(--green); }
+    .g-btn.sel-A { background: var(--red); color: #fff; border-color: var(--red); }
+    .g-btn.sel-D { background: var(--accent); color: #081226; border-color: var(--accent); }
 
-    .att-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .att-btn.sel-P { background: var(--green); color: #081226; border-color: var(--green); }
-    .att-btn.sel-A { background: var(--red); color: #fff; border-color: var(--red); }
-    .att-btn.sel-D { background: var(--accent); color: #081226; border-color: var(--accent); }
-
-    .student-note-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
+    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.8);
       backdrop-filter: blur(4px);
       padding: 14px;
       overflow-y: auto;
@@ -475,34 +419,45 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      margin-top: 12px;
+      margin-top: 10px;
       margin-bottom: 24px;
     }
 
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* Bottom Navigation (5 clear segments) */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.97);
-      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.98);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 5px 2px calc(5px + env(safe-area-inset-bottom));
+      padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
     }
 
     .nav-btn {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       padding: 5px 2px;
       cursor: pointer;
     }
@@ -512,7 +467,7 @@
     }
 
     .nav-icon {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
     }
 
     .row-2 {
@@ -521,28 +476,27 @@
       gap: 8px;
     }
 
-    .row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 600px) {
-      .row-2, .row-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .mic-active {
       background: var(--red) !important;
       color: #fff !important;
       border-color: var(--red) !important;
     }
 
-    .period-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    table.clean-table th, table.clean-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: left;
+    }
+
+    table.clean-table th {
+      color: var(--muted);
+      font-weight: 700;
     }
   </style>
 </head>
@@ -550,71 +504,64 @@
 
 <div id="statusBanner"></div>
 
+<!-- Bandeau d'annulation (Undo) lors de la suppression d'un mémo -->
+<div id="undoToast">
+  <span id="undoToastText" style="font-size:0.84rem;">Mémo supprimé.</span>
+  <button type="button" class="btn btn-amber btn-sm" id="undoDeleteBtn">↩ Annuler</button>
+</div>
+
 <header>
   <div class="brand">
-    <div class="brand-dot"></div>
-    <div>
-      <h1>JARVIS EPS</h1>
-      <span>Agenda • Classes • Bilans • Multi-AS</span>
-    </div>
+    <h1>Assistant EPS</h1>
+    <span>Agenda • Classes • Évaluation • AS</span>
   </div>
-  <button type="button" class="btn-memo" id="openMemoModalBtn">
-    <span>Mémos</span>
-    <span class="badge-count" id="memoBadge">0</span>
+  <button type="button" class="btn-memo-top" id="openMemoModalBtn">
+    <span>📌 Mémos</span>
+    <span class="badge" id="memoBadge">0</span>
   </button>
 </header>
 
-<div id="undoToast">
-  <span id="undoToastText" style="font-size:0.84rem;">Mémo retiré.</span>
-  <button type="button" class="btn btn-sm btn-amber" id="undoMemoBtn">Annuler</button>
-</div>
-
 <main>
-  <!-- ONGLET 1 : AGENDA & BRIEFING -->
+  <!-- =========================================================
+       ONGLET 1 : AGENDA & BRIEFING
+       ========================================================= -->
   <section id="view-agenda" class="view active">
-    <div class="voice-bar">
-      <div class="voice-top">
+    <div class="card">
+      <div class="card-header">
         <div>
-          <strong style="font-size:0.88rem;">Briefing vocal</strong>
-          <div class="muted" id="voiceStatusLabel">Désactivé par défaut (activable à la demande)</div>
+          <strong style="font-size:0.92rem;">🎙️ Briefing vocal (optionnel)</strong>
+          <div class="muted" id="voiceStatusText">Silencieux par défaut</div>
         </div>
         <label class="switch" aria-label="Activer le briefing vocal">
           <input type="checkbox" id="voiceEnabledToggle" />
           <span class="slider"></span>
         </label>
       </div>
-      <div id="voiceControlsArea" class="voice-controls" style="display:none;">
-        <button type="button" class="btn btn-primary btn-sm" id="speakBriefingBtn">Lire</button>
-        <button type="button" class="btn btn-sm" id="pauseBriefingBtn">Pause</button>
-        <button type="button" class="btn btn-sm" id="stopBriefingBtn">Stop</button>
-        <select id="voiceScopeSelect" style="width:auto; padding:5px 8px; font-size:0.77rem;">
-          <option value="all">Tout le briefing</option>
-          <option value="agenda">Créneaux & Rappels</option>
-          <option value="memos">Mémos du jour</option>
-        </select>
-        <select id="voiceRateSelect" style="width:auto; padding:5px 8px; font-size:0.77rem;">
+      <div id="voiceControlsArea" style="display:none; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" id="speakBriefingBtn">▶ Écouter le jour</button>
+        <button type="button" class="btn btn-sm" id="stopBriefingBtn">⏹ Stop</button>
+        <select id="voiceRateSelect" style="width:auto; padding:5px 8px; font-size:0.78rem;">
           <option value="0.95">0.95x</option>
           <option value="1.05" selected>1.05x</option>
           <option value="1.2">1.2x</option>
         </select>
-        <select id="voiceSelect" style="width:auto; max-width:155px; padding:5px 8px; font-size:0.77rem;"></select>
       </div>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <h2 class="card-title">Calendrier & Journée</h2>
-        <span class="tag tag-cours" id="schoolPeriodTag">Période 2</span>
+        <h2 class="card-title">📅 Date & Période scolaire</h2>
+        <span class="tag tag-cours" id="schoolPeriodTag">Période</span>
       </div>
-      <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
         <button type="button" class="btn btn-sm" id="prevDayBtn">◀</button>
-        <input type="date" id="selectedDateInput" style="width:auto; flex:1; min-width:140px;" />
+        <input type="date" id="selectedDateInput" />
         <button type="button" class="btn btn-sm" id="nextDayBtn">▶</button>
-        <button type="button" class="btn btn-sm btn-primary" id="todayBtn">Aujourd'hui</button>
+        <button type="button" class="btn btn-sm btn-primary" id="todayBtn">Auj.</button>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <span class="muted" id="dayLabelFull">—</span>
-        <label style="font-size:0.8rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+        <label style="font-size:0.82rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
           <input type="checkbox" id="holidayToggle" />
           Jour férié / Vacances / Banalisé
         </label>
@@ -623,18 +570,18 @@
 
     <div class="card">
       <div class="card-header">
-        <h2 class="card-title">Créneaux de la journée</h2>
+        <h2 class="card-title">🗓️ Créneaux du jour</h2>
         <button type="button" class="btn btn-sm btn-primary" id="toggleAddSlotBtn">+ Créneau</button>
       </div>
 
       <div id="addSlotForm" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:12px; border:1px solid var(--border);">
         <div class="row-2" style="margin-bottom:8px;">
-          <select id="newSlotScope">
+          <select id="newSlotCategory">
             <option value="cours">Cours</option>
             <option value="as">AS</option>
             <option value="divers">Divers</option>
           </select>
-          <input type="text" id="newSlotTime" placeholder="Horaire (ex: 08h30 - 10h25)" />
+          <input type="text" id="newSlotTime" placeholder="Ex: 08h30 - 10h25" />
         </div>
         <div class="row-2" style="margin-bottom:8px;">
           <select id="newSlotClass"></select>
@@ -648,28 +595,30 @@
 
     <div class="card">
       <div class="card-header">
-        <h2 class="card-title">Mémos actifs (Jour)</h2>
-        <button type="button" class="btn btn-sm" id="quickOpenMemoBtn">Gérer tous les mémos</button>
+        <h2 class="card-title">📌 Mémos du jour</h2>
+        <button type="button" class="btn btn-sm" id="openMemosFromBriefingBtn">Gérer tout</button>
       </div>
       <div id="dailyMemosPreview"></div>
     </div>
   </section>
 
-  <!-- ONGLET 2 : CLASSES, ENCART NOTES & ÉVALUATION -->
+  <!-- =========================================================
+       ONGLET 2 : CLASSES, NOTES DE SÉANCE & SUIVI ÉLÈVES
+       ========================================================= -->
   <section id="view-classes" class="view">
     <div class="card">
       <div class="card-header">
-        <h2 class="card-title">Classe, Séquence & Séance</h2>
+        <h2 class="card-title">🏫 Classe & Séquence</h2>
         <button type="button" class="btn btn-sm btn-primary" id="toggleAddClassBtn">+ Classe</button>
       </div>
 
       <div id="addClassForm" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid var(--border);">
-        <input type="text" id="newClassName" placeholder="Nom de la classe (ex: 4e B)" style="margin-bottom:8px;" />
-        <input type="text" id="newClassStudents" placeholder="Prénoms séparés par virgules (ex: Léo, Maya, Noah, Inès)" style="margin-bottom:8px;" />
-        <button type="button" class="btn btn-primary btn-sm" id="saveNewClassBtn">Créer</button>
+        <input type="text" id="newClassName" placeholder="Nom de la classe (ex: 4e B, 3e A)" style="margin-bottom:8px;" />
+        <input type="text" id="newClassStudents" placeholder="Prénoms séparés par virgules (ex: Léo, Maya, Noah)" style="margin-bottom:8px;" />
+        <button type="button" class="btn btn-primary btn-sm" id="saveNewClassBtn">Créer la classe</button>
       </div>
 
-      <div class="row-3" style="margin-bottom:8px;">
+      <div class="row-2" style="margin-bottom:8px;">
         <div>
           <label class="muted">Classe</label>
           <select id="classSelect"></select>
@@ -678,118 +627,173 @@
           <label class="muted">Séquence</label>
           <select id="sequenceSelect"></select>
         </div>
-        <div>
+      </div>
+
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <div style="flex:1; min-width:160px;">
           <label class="muted">Séance</label>
           <select id="sessionSelect"></select>
         </div>
-      </div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm" id="addSessionBtn">+ Nouvelle séance</button>
-        <button type="button" class="btn btn-sm" id="addSequenceBtn">+ Nouvelle séquence</button>
+        <button type="button" class="btn btn-sm" id="addSessionBtn" style="margin-top:18px;">+ Séance</button>
+        <button type="button" class="btn btn-sm" id="addSequenceBtn" style="margin-top:18px;">+ Séquence</button>
       </div>
     </div>
 
-    <div class="card" style="border-color: rgba(245,158,11,0.45);">
-      <div class="card-header">
-        <h2 class="card-title">Report séance précédente (N-1 → N)</h2>
-      </div>
-      <div id="inheritedNoteBox" class="carry-box" style="margin-top:0;">Aucun report précédent.</div>
+    <!-- Sous-navigation pour garder la page ultra lisible -->
+    <div class="subtabs">
+      <button type="button" class="subtab-btn active" data-cls-sub="eleves">1. Suivi élèves</button>
+      <button type="button" class="subtab-btn" data-cls-sub="notes">2. Encart Notes & Liaison N+1</button>
     </div>
 
-    <!-- Encart Notes de séance -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Encart Notes de séance</h2>
-        <button type="button" class="btn btn-sm btn-red" id="sessionNoteDictateBtn">Dicter</button>
+    <!-- Sous-vue 2A : Suivi élèves -->
+    <div id="cls-sub-eleves">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📊 Repères & Observations séance</h2>
+          <button type="button" class="btn btn-sm btn-amber" id="batchDictateBtn">🎙️ Dictée multiple</button>
+        </div>
+        <div id="batchDictateBox" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid var(--accent);">
+          <div class="muted" style="margin-bottom:6px;">Exemple : « Léo N4 fluide, Maya N3 bon placement, Noah Abs »</div>
+          <textarea id="batchTextInput" placeholder="Texte dicté ou saisi..."></textarea>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="applyBatchBtn">Appliquer</button>
+            <button type="button" class="btn btn-sm" id="closeBatchBtn">Fermer</button>
+          </div>
+        </div>
+        <div id="studentsGrid"></div>
       </div>
-      <div style="display:flex; gap:6px; margin-bottom:8px;">
-        <input type="text" id="sessionNoteInput" placeholder="Note rapide : organisation, matériel, régulation..." />
-        <button type="button" class="btn btn-primary btn-sm" id="addSessionNoteBtn">Ajouter</button>
-      </div>
-      <div id="sessionNotesList"></div>
     </div>
 
-    <!-- Carnet d'évaluation rapide + Dictée multi-élèves -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Évaluation & Observations élèves</h2>
-        <button type="button" class="btn btn-sm btn-amber" id="batchDictateBtn">Dicter groupe</button>
+    <!-- Sous-vue 2B : Encart Notes & Liaison inter-cours -->
+    <div id="cls-sub-notes" style="display:none;">
+      <div class="card" style="border-color: rgba(245,158,11,0.45);">
+        <div class="card-header">
+          <h2 class="card-title">🔗 Consigne héritée de la séance N-1</h2>
+        </div>
+        <div id="inheritedNoteBox" class="inter-course-box" style="margin-top:0;">Aucune consigne précédente.</div>
       </div>
-      <p class="muted" style="margin-top:0;">
-        Exemple de dictée groupée : <em>« Léo N4 fluide, Maya N3 régulière, Noah Abs »</em>.
-      </p>
-      <div id="batchDictateBox" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid var(--accent);">
-        <textarea id="batchTextInput" placeholder="Texte dicté ou saisi pour plusieurs élèves..."></textarea>
-        <div style="display:flex; gap:8px; margin-top:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="applyBatchBtn">Ventiler</button>
-          <button type="button" class="btn btn-sm" id="closeBatchBtn">Fermer</button>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📝 Encart Notes de séance</h2>
+          <button type="button" class="btn btn-sm btn-red" id="dictateSessionNoteBtn">🎙️ Dicter une note</button>
+        </div>
+        <p class="muted" style="margin-top:0;">
+          Note ici tes observations pédagogiques, l'organisation matérielle ou les points d'attention (repris dans le récapitulatif d'évaluation).
+        </p>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <input type="text" id="newSessionNoteInput" placeholder="Ajouter une note de séance..." />
+          <button type="button" class="btn btn-primary btn-sm" id="addSessionNoteBtn">Ajouter</button>
+        </div>
+        <div id="sessionNotesList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🚀 Préparer la séance suivante (N+1)</h2>
+          <button type="button" class="btn btn-sm btn-red" id="dictateCarryOverBtn">🎙️ Dicter</button>
+        </div>
+        <textarea id="nextSessionNoteInput" placeholder="Ce qui remontera automatiquement au début du prochain cours..."></textarea>
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="saveCarryOverBtn">Enregistrer pour N+1</button>
+          <button type="button" class="btn btn-amber btn-sm" id="carryToMemoBtn">+ Créer un mémo</button>
         </div>
       </div>
-      <div id="studentsGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ONGLET 3 : ÉVALUATION, APPRÉCIATIONS & EXPORT LINKEDIN
+       ========================================================= -->
+  <section id="view-eval" class="view">
+    <div class="subtabs">
+      <button type="button" class="subtab-btn active" data-eval-sub="recap">1. Récap Évaluation & Notes</button>
+      <button type="button" class="subtab-btn" data-eval-sub="appreciations">2. Encart Appréciations</button>
+      <button type="button" class="subtab-btn" data-eval-sub="linkedin">3. Export LinkedIn</button>
     </div>
 
-    <!-- Report vers séance N+1 -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Consigne pour la séance suivante (N+1)</h2>
-        <button type="button" class="btn btn-sm btn-red" id="nextSessionDictateBtn">Dicter</button>
+    <!-- Sous-vue 3A : Récapitulatif évaluation & notes -->
+    <div id="eval-sub-recap">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📋 Récapitulatif Évaluation — Classe & Séquence</h2>
+        </div>
+        <p class="muted" id="evalHeaderInfo" style="margin-top:0;">—</p>
+        <div id="evalRecapTableContainer"></div>
       </div>
-      <textarea id="nextSessionNoteInput" placeholder="Éléments à reprendre à la séance suivante..."></textarea>
-      <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary btn-sm" id="saveNextSessionNoteBtn">Enregistrer pour N+1</button>
-        <button type="button" class="btn btn-amber btn-sm" id="promoteToMemoBtn">Ajouter aux mémos</button>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🗂️ Synthèse des Notes de séance (toute la séquence)</h2>
+        </div>
+        <div id="sequenceNotesRecapContainer"></div>
+      </div>
+    </div>
+
+    <!-- Sous-vue 3B : Encart Appréciations -->
+    <div id="eval-sub-appreciations" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">✍️ Encart Appréciations Élèves</h2>
+          <button type="button" class="btn btn-sm btn-primary" id="autoDraftAllAppreciationsBtn">✨ Pré-remplir depuis les séances</button>
+        </div>
+        <p class="muted" style="margin-top:0;">
+          Synthèse individuelle modifiable avant saisie sur ton espace établissement, avec copie en 1 clic.
+        </p>
+        <div id="appreciationsContainer"></div>
+      </div>
+    </div>
+
+    <!-- Sous-vue 3C : Export LinkedIn sobre & anonymisé -->
+    <div id="eval-sub-linkedin" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">💼 Export LinkedIn (Neutre & Anonymisé)</h2>
+        </div>
+        <p class="muted" style="margin-top:0;">
+          Génère un brouillon de publication professionnelle à partir de tes séquences ou bilans AS, sans aucune donnée nominative d'élève.
+        </p>
+        <div class="row-2" style="margin-bottom:10px;">
+          <div>
+            <label class="muted">Source du bilan</label>
+            <select id="linkedinSourceSelect">
+              <option value="sequence">Séquence EPS active</option>
+              <option value="as">Bilan Association Sportive active</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">Angle éditorial</label>
+            <select id="linkedinToneSelect">
+              <option value="terrain">Retour d'expérience terrain</option>
+              <option value="pedagogie">Démarche pédagogique & autonomie</option>
+              <option value="as">Dynamique sportive & engagement</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="generateLinkedinBtn" style="margin-bottom:10px;">Générer le brouillon</button>
+        <textarea id="linkedinDraftTextarea" style="min-height:150px;" placeholder="Ton brouillon LinkedIn apparaîtra ici..."></textarea>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-green btn-sm" id="copyLinkedinBtn">📋 Copier le texte</button>
+          <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="text-decoration:none;">↗ Ouvrir LinkedIn</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ONGLET 3 : RÉCAPITULATIF ÉVALUATION, APPRÉCIATIONS & EXPORT LINKEDIN -->
-  <section id="view-bilans" class="view">
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Récapitulatif d'évaluation & Appréciations</h2>
-      </div>
-      <p class="muted" style="margin-top:0;">
-        Synthèse des niveaux et observations par élève sur la séquence active. Génère ou ajuste l'appréciation dans l'encart dédié.
-      </p>
-      <div id="evaluationRecapContainer"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Export LinkedIn (anonymisé)</h2>
-        <button type="button" class="btn btn-sm btn-primary" id="copyLinkedinBtn">Copier le texte</button>
-      </div>
-      <p class="muted" style="margin-top:0;">
-        Génère un brouillon neutre et professionnel à partir de la séquence ou de l'AS active (aucune donnée nominative d'élève).
-      </p>
-      <div class="row-2" style="margin-bottom:8px;">
-        <select id="linkedinSourceSelect">
-          <option value="sequence">Basé sur la séquence active</option>
-          <option value="as">Basé sur l'AS active</option>
-        </select>
-        <select id="linkedinToneSelect">
-          <option value="sobre">Ton sobre et professionnel</option>
-          <option value="bilan">Format bilan d'étape</option>
-        </select>
-      </div>
-      <textarea id="linkedinDraftArea" style="min-height:110px;"></textarea>
-      <div class="muted" id="linkedinCopyFeedback" style="margin-top:6px;"></div>
-    </div>
-  </section>
-
-  <!-- ONGLET 4 : GESTION MULTI-AS (PRÉSENCES, THÈMES, COMPÉTITIONS, PRÉVISIONNEL ANNUEL) -->
+  <!-- =========================================================
+       ONGLET 4 : GESTION MULTI-AS (PRÉSENCES, THÈMES, COMPÉTITIONS, ANNÉE)
+       ========================================================= -->
   <section id="view-as" class="view">
     <div class="card">
       <div class="card-header">
-        <h2 class="card-title">Association Sportive (Multi-AS)</h2>
+        <h2 class="card-title">🏆 Gestion Multi-AS</h2>
         <button type="button" class="btn btn-sm btn-primary" id="toggleAddAsBtn">+ Nouvelle AS</button>
       </div>
 
       <div id="addAsForm" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid var(--border);">
-        <input type="text" id="newAsName" placeholder="Nom de l'AS (ex: AS Handball, AS Futsal, AS Badminton)" style="margin-bottom:8px;" />
-        <input type="text" id="newAsMembers" placeholder="Licenciés / élèves séparés par virgules" style="margin-bottom:8px;" />
-        <button type="button" class="btn btn-primary btn-sm" id="saveNewAsBtn">Ajouter l'AS</button>
+        <input type="text" id="newAsName" placeholder="Nom de l'AS (ex: AS Handball, AS Escalade, AS Futsal)" style="margin-bottom:8px;" />
+        <input type="text" id="newAsStudents" placeholder="Licenciés séparés par virgules (ex: Camille, Tom, Inès, Lucas)" style="margin-bottom:8px;" />
+        <button type="button" class="btn btn-primary btn-sm" id="saveNewAsBtn">Créer cette AS</button>
       </div>
 
       <div class="row-2">
@@ -798,90 +802,114 @@
           <select id="asSelect"></select>
         </div>
         <div>
-          <label class="muted">Séance / Date AS</label>
-          <div style="display:flex; gap:6px;">
-            <select id="asSessionSelect"></select>
-            <button type="button" class="btn btn-sm" id="addAsSessionBtn">+ Séance</button>
-          </div>
+          <label class="muted">Date de séance / entraînement</label>
+          <input type="date" id="asSessionDateInput" />
         </div>
       </div>
     </div>
 
-    <!-- Thème de leçon de la séance AS -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Thème de séance & Observation</h2>
-      </div>
-      <input type="text" id="asThemeInput" placeholder="Thème de leçon (ex: Défense étagée, transitions rapides, arbitrage)..." style="margin-bottom:8px;" />
-      <textarea id="asSessionNotesInput" placeholder="Points clés de la séance, matériel, organisation..."></textarea>
-      <button type="button" class="btn btn-primary btn-sm" id="saveAsSessionBtn" style="margin-top:8px;">Enregistrer la séance AS</button>
+    <div class="subtabs">
+      <button type="button" class="subtab-btn active" data-as-sub="presence">1. Présences & Thème</button>
+      <button type="button" class="subtab-btn" data-as-sub="competitions">2. Compétitions</button>
+      <button type="button" class="subtab-btn" data-as-sub="annuel">3. Prévisionnel Annuel</button>
     </div>
 
-    <!-- Tableau de présence AS -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Tableau de présence (P / A / D)</h2>
-        <button type="button" class="btn btn-sm" id="addAsMemberBtn">+ Licencié</button>
+    <!-- Sous-vue 4A : Tableau de présence & Thème de leçon -->
+    <div id="as-sub-presence">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 Thème de la leçon / séance AS</h2>
+          <button type="button" class="btn btn-sm btn-red" id="dictateAsThemeBtn">🎙️ Dicter</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="asLessonThemeInput" placeholder="Ex: Transitions rapides & repli défensif..." />
+          <button type="button" class="btn btn-primary btn-sm" id="saveAsThemeBtn">Enregistrer</button>
+        </div>
       </div>
-      <div id="asAttendanceTable"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">✅ Tableau de présence</h2>
+          <button type="button" class="btn btn-sm" id="addAsMemberBtn">+ Licencié</button>
+        </div>
+        <p class="muted" id="asAttendanceStats" style="margin-top:0;">—</p>
+        <div id="asAttendanceTableContainer"></div>
+      </div>
     </div>
 
-    <!-- Calendrier des compétitions AS -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Compétitions & Rencontres</h2>
+    <!-- Sous-vue 4B : Compétitions -->
+    <div id="as-sub-competitions" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🥇 Calendrier des Compétitions</h2>
+          <button type="button" class="btn btn-sm btn-primary" id="toggleAddCompBtn">+ Compétition</button>
+        </div>
+
+        <div id="addCompForm" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid var(--border);">
+          <div class="row-2" style="margin-bottom:8px;">
+            <input type="date" id="newCompDate" />
+            <input type="text" id="newCompLocation" placeholder="Lieu / Gymnase" />
+          </div>
+          <input type="text" id="newCompTitle" placeholder="Intitulé (ex: Journée District, Finale Académique)" style="margin-bottom:8px;" />
+          <input type="text" id="newCompNotes" placeholder="Infos clés (horaires, transport, résultats...)" style="margin-bottom:8px;" />
+          <button type="button" class="btn btn-primary btn-sm" id="saveNewCompBtn">Ajouter la compétition</button>
+        </div>
+
+        <div id="asCompetitionsList"></div>
       </div>
-      <div class="row-3" style="margin-bottom:8px;">
-        <input type="date" id="newCompDate" />
-        <input type="text" id="newCompTitle" placeholder="Intitulé (ex: Tournoi district)" />
-        <input type="text" id="newCompPlace" placeholder="Lieu / Catégorie" />
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" id="addCompBtn" style="margin-bottom:10px;">Ajouter la compétition</button>
-      <div id="asCompetitionsList"></div>
     </div>
 
-    <!-- Prévisionnel annuel AS -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Prévisionnel annuel AS (5 périodes)</h2>
+    <!-- Sous-vue 4C : Prévisionnel annuel AS -->
+    <div id="as-sub-annuel" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📆 Prévisionnel Annuel AS (5 Périodes)</h2>
+        </div>
+        <p class="muted" style="margin-top:0;">
+          Planifie les grands thèmes de cycle et objectifs de compétition sur l'année scolaire pour l'AS sélectionnée.
+        </p>
+        <div id="asAnnualPlanContainer"></div>
       </div>
-      <div id="asYearlyForecastGrid" class="period-grid"></div>
     </div>
   </section>
 
-  <!-- ONGLET 5 : SAUVEGARDE LOCALE -->
-  <section id="view-save" class="view">
+  <!-- =========================================================
+       ONGLET 5 : SAUVEGARDE LOCALE & SYNC FUTURE
+       ========================================================= -->
+  <section id="view-sync" class="view">
     <div class="card">
       <div class="card-header">
-        <h2 class="card-title">Sauvegarde locale (JSON)</h2>
+        <h2 class="card-title">💾 Sauvegarde Locale & Export JSON</h2>
       </div>
-      <p class="muted" id="storageEngineInfo">Stockage : détection...</p>
+      <p class="muted" id="storageEngineInfo">Moteur actif : détection...</p>
       <p class="muted">
-        Toutes les données sont conservées localement dans le navigateur. Exporte régulièrement un fichier JSON pour archiver ou transférer.
+        Toutes tes données sont enregistrées localement sur ton appareil (<code>schemaVersion: 2</code>) et prêtes pour une extension de synchronisation ultérieure.
       </p>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-        <button type="button" class="btn btn-primary" id="exportJsonBtn">Exporter JSON</button>
+        <button type="button" class="btn btn-primary" id="exportJsonBtn">⬇️ Exporter sauvegarde JSON</button>
         <label class="btn" style="cursor:pointer;">
-          Importer JSON
+          ⬆️ Importer JSON
           <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
         </label>
-        <button type="button" class="btn btn-red" id="resetDemoBtn">Réinitialiser</button>
+        <button type="button" class="btn btn-red" id="resetDemoBtn">Réinitialiser les données</button>
       </div>
     </div>
   </section>
 </main>
 
-<!-- MODALE MÉMOS -->
+<!-- =========================================================
+     MODALE MÉMOS (JOUR / SEMAINE / MOIS + UNDO)
+     ========================================================= -->
 <div class="modal-backdrop" id="memoModal">
   <div class="modal">
     <div class="card-header">
-      <h2 class="card-title">Mémos</h2>
-      <button type="button" class="btn btn-sm" id="closeMemoModalBtn">Fermer</button>
+      <h2 class="card-title">📌 Mémos & Rappels</h2>
+      <button type="button" class="btn btn-sm" id="closeMemoModalBtn">✕</button>
     </div>
 
     <div style="margin-bottom:8px;">
       <div class="muted" style="margin-bottom:4px;">Horizon :</div>
-      <div class="pills" id="memoHorizonFilters">
+      <div class="pills" id="horizonFilters">
         <button type="button" class="pill active-amber" data-horizon="all">Tous</button>
         <button type="button" class="pill" data-horizon="jour">Jour</button>
         <button type="button" class="pill" data-horizon="semaine">Semaine</button>
@@ -891,11 +919,11 @@
 
     <div style="margin-bottom:12px;">
       <div class="muted" style="margin-bottom:4px;">Catégorie :</div>
-      <div class="pills" id="memoCategoryFilters">
-        <button type="button" class="pill active" data-category="all">Toutes</button>
-        <button type="button" class="pill" data-category="cours">Cours</button>
-        <button type="button" class="pill" data-category="as">AS</button>
-        <button type="button" class="pill" data-category="divers">Divers</button>
+      <div class="pills" id="categoryFilters">
+        <button type="button" class="pill active" data-cat="all">Tout</button>
+        <button type="button" class="pill" data-cat="cours">Cours</button>
+        <button type="button" class="pill" data-cat="as">AS</button>
+        <button type="button" class="pill" data-cat="divers">Divers</button>
       </div>
     </div>
 
@@ -913,8 +941,8 @@
         </select>
       </div>
       <div style="display:flex; gap:6px;">
-        <input type="text" id="newMemoText" placeholder="Nouveau mémo..." />
-        <button type="button" class="btn btn-red btn-sm" id="dictateMemoBtn">Dicter</button>
+        <input type="text" id="newMemoText" placeholder="Saisir ou dicter un mémo..." />
+        <button type="button" class="btn btn-red btn-sm" id="dictateMemoBtn">🎙️</button>
         <button type="button" class="btn btn-primary btn-sm" id="addMemoBtn">Ajouter</button>
       </div>
     </div>
@@ -923,25 +951,25 @@
   </div>
 </div>
 
-<!-- NAVIGATION BASSE (5 ONGLETS) -->
+<!-- BARRE DE NAVIGATION PRINCIPALE -->
 <nav class="bottom-nav">
   <button type="button" class="nav-btn active" data-view="agenda">
     <span class="nav-icon">📅</span>
     <span>Agenda</span>
   </button>
   <button type="button" class="nav-btn" data-view="classes">
-    <span class="nav-icon">📋</span>
+    <span class="nav-icon">🏫</span>
     <span>Classes</span>
   </button>
-  <button type="button" class="nav-btn" data-view="bilans">
-    <span class="nav-icon">📝</span>
-    <span>Bilans</span>
+  <button type="button" class="nav-btn" data-view="eval">
+    <span class="nav-icon">📊</span>
+    <span>Éval & Bilans</span>
   </button>
   <button type="button" class="nav-btn" data-view="as">
-    <span class="nav-icon">🏅</span>
+    <span class="nav-icon">🏆</span>
     <span>Multi-AS</span>
   </button>
-  <button type="button" class="nav-btn" data-view="save">
+  <button type="button" class="nav-btn" data-view="sync">
     <span class="nav-icon">💾</span>
     <span>Sauvegarde</span>
   </button>
@@ -951,31 +979,46 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "jarvis_eps_pro_v2";
+  const STORAGE_KEY = "assistant_eps_state_v2";
   let memoryFallback = null;
   let activeStorageMode = "localStorage";
+
+  /* Pile d'annulation (Undo) pour les mémos supprimés/cochés */
+  let lastDeletedMemoStack = [];
+  let undoTimeout = null;
 
   function showBanner(msg) {
     const b = document.getElementById("statusBanner");
     if (!b) return;
     b.textContent = msg;
     b.style.display = "block";
+    setTimeout(() => { b.style.display = "none"; }, 5000);
+  }
+
+  function triggerUndoToast(memoObj, index) {
+    lastDeletedMemoStack.push({ memo: JSON.parse(JSON.stringify(memoObj)), index });
+    const toast = document.getElementById("undoToast");
+    const txt = document.getElementById("undoToastText");
+    txt.textContent = `Mémo retiré : « ${memoObj.text.slice(0, 38)}${memoObj.text.length > 38 ? "…" : ""} »`;
+    toast.classList.add("show");
+    if (undoTimeout) clearTimeout(undoTimeout);
+    undoTimeout = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 8000);
   }
 
   /* =========================================================
-     1. STOCKAGE LOCAL RÉSILIENT
+     STOCKAGE LOCAL RÉSILIENT (IndexedDB -> localStorage -> RAM)
      ========================================================= */
   const storageAdapter = {
     async load() {
       try {
         if (window.indexedDB) {
           const data = await new Promise((resolve, reject) => {
-            const req = indexedDB.open("JarvisEPS_Pro_DB", 1);
+            const req = indexedDB.open("AssistantEPS_DB_V2", 1);
             req.onupgradeneeded = (e) => {
               const db = e.target.result;
-              if (!db.objectStoreNames.contains("state")) {
-                db.createObjectStore("state");
-              }
+              if (!db.objectStoreNames.contains("state")) db.createObjectStore("state");
             };
             req.onsuccess = (e) => {
               const db = e.target.result;
@@ -987,7 +1030,7 @@
             req.onerror = () => reject(req.error);
           });
           if (data) {
-            activeStorageMode = "IndexedDB (local)";
+            activeStorageMode = "IndexedDB (local hors-ligne)";
             return data;
           }
         }
@@ -996,12 +1039,12 @@
       try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          activeStorageMode = "localStorage (local)";
+          activeStorageMode = "localStorage (local hors-ligne)";
           return JSON.parse(raw);
         }
       } catch (e) {}
 
-      activeStorageMode = "Mémoire temporaire";
+      activeStorageMode = memoryFallback ? "Mémoire temporaire" : "Stockage local prêt";
       return memoryFallback;
     },
 
@@ -1011,7 +1054,7 @@
 
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
-        activeStorageMode = "localStorage + IndexedDB (local)";
+        activeStorageMode = "localStorage + IndexedDB (local hors-ligne)";
       } catch (e) {
         activeStorageMode = "Mémoire temporaire";
       }
@@ -1019,12 +1062,10 @@
       try {
         if (window.indexedDB) {
           await new Promise((resolve, reject) => {
-            const req = indexedDB.open("JarvisEPS_Pro_DB", 1);
+            const req = indexedDB.open("AssistantEPS_DB_V2", 1);
             req.onupgradeneeded = (e) => {
               const db = e.target.result;
-              if (!db.objectStoreNames.contains("state")) {
-                db.createObjectStore("state");
-              }
+              if (!db.objectStoreNames.contains("state")) db.createObjectStore("state");
             };
             req.onsuccess = (e) => {
               const db = e.target.result;
@@ -1040,15 +1081,15 @@
     }
   };
 
-  /* =========================================================
-     2. DONNÉES INITIALES NEUTRES
-     ========================================================= */
   function todayISO() {
     const d = new Date();
     const off = d.getTimezoneOffset();
     return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
   }
 
+  /* =========================================================
+     ÉTAT INITIAL NEUTRE & COMPLET
+     ========================================================= */
   function createDefaultState() {
     const today = todayISO();
     return {
@@ -1056,9 +1097,7 @@
       updatedAt: new Date().toISOString(),
       settings: {
         voiceEnabled: false,
-        voiceRate: 1.05,
-        voiceScope: "all",
-        voiceName: ""
+        voiceRate: 1.05
       },
       holidays: [],
       selectedDate: today,
@@ -1066,7 +1105,7 @@
       activeSequenceId: "seq1",
       activeSessionIndex: 1,
       activeAsId: "as1",
-      activeAsSessionIndex: 0,
+      asSessionDate: today,
       classes: [
         {
           id: "c1",
@@ -1076,29 +1115,38 @@
             { id: "s2", name: "Maya" },
             { id: "s3", name: "Noah" },
             { id: "s4", name: "Inès" },
-            { id: "s5", name: "Lucas" }
+            { id: "s5", name: "Lucas" },
+            { id: "s6", name: "Chloé" }
           ],
           sequences: [
             {
               id: "seq1",
-              title: "Cycle 1 — Escalade & Sécurité",
-              appreciations: {},
+              title: "Escalade — Sécurité & Projet",
+              appreciations: {
+                s1: "Ensemble sérieux et régulier, assurage maîtrisé.",
+                s2: "Très bon niveau d'engagement et d'autonomie sur les voies.",
+                s3: "Des progrès notables dans la gestion de la sécurité."
+              },
               sessions: [
                 {
                   id: "ses1",
-                  label: "Séance 1 — Assurage & Nœuds",
-                  grades: { s1: "N3", s2: "N4", s3: "N2", s4: "N3", s5: "Abs" },
-                  notes: { s3: "À accompagner sur le freinage", s5: "Absent" },
-                  sessionNotes: ["Vérifier le double contrôle avant chaque départ."],
-                  carryOverToNext: "Revoir l'autonomie d'assurage avec Noah et intégrer Lucas."
+                  label: "Séance 1 — Assurage & Nœud en 8",
+                  grades: { s1: "N3", s2: "N4", s3: "N2", s4: "N3", s5: "Abs", s6: "N3" },
+                  obs: { s3: "Revoir parade et freinage", s5: "Absent" },
+                  sessionNotes: [
+                    { time: "09h15", text: "Insister sur la vérification croisée avant départ." }
+                  ],
+                  carryOverToNext: "Vérifier double nœud de sécurité pour Noah et intégrer Lucas sur l'atelier 1."
                 },
                 {
                   id: "ses2",
-                  label: "Séance 2 — Voies & Régulation",
-                  grades: { s1: "N4", s2: "N4", s3: "N3", s4: "N3", s5: "N3" },
-                  notes: { s1: "Très bonne lecture de voie" },
-                  sessionNotes: [],
-                  carryOverToNext: "Préparer l'évaluation de fin de cycle."
+                  label: "Séance 2 — Voies cotées & Régulation",
+                  grades: { s1: "N3", s2: "N4", s3: "N3", s4: "N3", s5: "N2", s6: "N4" },
+                  obs: { s2: "Enchaîne 5c en tête", s6: "Très fluide" },
+                  sessionNotes: [
+                    { time: "09h40", text: "Bonne rotation sur les 4 couloirs, manque 2 dégaines sur voie 3." }
+                  ],
+                  carryOverToNext: "Préparer fiches d'évaluation formative pour la séance 3."
                 }
               ]
             }
@@ -1109,23 +1157,25 @@
           name: "3e A",
           students: [
             { id: "s10", name: "Enzo" },
-            { id: "s11", name: "Sarah" },
-            { id: "s12", name: "Yanis" },
-            { id: "s13", name: "Chloé" }
+            { id: "s11", name: "Kylian" },
+            { id: "s12", name: "Sarah" },
+            { id: "s13", name: "Yanis" }
           ],
           sequences: [
             {
               id: "seq2",
-              title: "Cycle 1 — Sports collectifs",
+              title: "Handball — Jeu rapide",
               appreciations: {},
               sessions: [
                 {
                   id: "ses21",
-                  label: "Séance 1 — Occupation de l'espace",
-                  grades: { s10: "N3", s11: "N4", s12: "N2", s13: "N3" },
-                  notes: { s12: "Besoin de repères collectifs" },
-                  sessionNotes: [],
-                  carryOverToNext: "Travailler les transitions attaque-défense."
+                  label: "Séance 1 — Montée de balle",
+                  grades: { s10: "N3", s11: "N2", s12: "N3", s13: "N3" },
+                  obs: { s11: "Canaliser l'engagement" },
+                  sessionNotes: [
+                    { time: "11h10", text: "2 terrains réduits très efficaces pour le volume de tirs." }
+                  ],
+                  carryOverToNext: "Installer 2 terrains réduits dès le début + chasubles."
                 }
               ]
             }
@@ -1134,71 +1184,66 @@
       ],
       slotsByDate: {
         [today]: [
-          { id: "sl1", scope: "cours", time: "08h30 - 10h25", classId: "c1", title: "Escalade — Séance 2" },
-          { id: "sl2", scope: "as", time: "12h45 - 13h45", classId: "", title: "AS — Entraînement & Préparation" }
+          { id: "sl1", category: "cours", time: "08h30 - 10h25", classId: "c1", title: "Escalade — Séance 2" },
+          { id: "sl2", category: "as", time: "12h45 - 13h45", classId: "", title: "Entraînement AS Handball" }
         ]
       },
       memos: [
-        { id: "m1", horizon: "jour", category: "cours", text: "Contrôler le matériel d'assurage avant le cours" },
-        { id: "m2", horizon: "jour", category: "as", text: "Pointer les présences de la séance AS" },
-        { id: "m3", horizon: "semaine", category: "as", text: "Confirmer les inscriptions pour la prochaine rencontre" },
-        { id: "m4", horizon: "mois", category: "cours", text: "Finaliser les appréciations de période" }
+        { id: "m1", horizon: "jour", category: "cours", text: "Vérifier mousquetons et cordes avant 8h30" },
+        { id: "m2", horizon: "jour", category: "as", text: "Confirmer liste des inscrits pour la rencontre de mercredi" },
+        { id: "m3", horizon: "semaine", category: "cours", text: "Préparer grille d'évaluation fin de séquence" },
+        { id: "m4", horizon: "mois", category: "divers", text: "Vérifier inventaire matériel gymnase" }
       ],
       asList: [
         {
           id: "as1",
           name: "AS Handball",
           members: [
-            { id: "am1", name: "Léo" },
-            { id: "am2", name: "Enzo" },
-            { id: "am3", name: "Sarah" },
-            { id: "am4", name: "Inès" }
+            { id: "am1", name: "Camille" },
+            { id: "am2", name: "Tom" },
+            { id: "am3", name: "Inès" },
+            { id: "am4", name: "Lucas" },
+            { id: "am5", name: "Nora" }
           ],
-          sessions: [
-            {
-              id: "ass1",
-              date: today,
-              theme: "Montée de balle & continuité du jeu",
-              notes: "Bonne intensité globale sur les situations à effectif réduit.",
-              attendance: { am1: "P", am2: "P", am3: "P", am4: "D" }
-            }
-          ],
+          themesByDate: {
+            [today]: "Jeu en mouvement & fixations 2 contre 1"
+          },
+          attendanceByDate: {
+            [today]: { am1: "P", am2: "P", am3: "A", am4: "P", am5: "P" }
+          },
           competitions: [
-            { id: "comp1", date: today, title: "Journée de district", place: "Gymnase municipal" }
+            { id: "comp1", date: today, location: "Gymnase Municipal", title: "Journée District — Poule A", notes: "Rendez-vous 13h00, prévoir jeu de maillots." }
           ],
-          forecast: {
-            "Période 1": "Reprise, cohésion & tests de niveau",
-            "Période 2": "Rencontres de district & jeu collectif",
-            "Période 3": "Tournois inter-établissements & arbitrage",
-            "Période 4": "Phases qualificatives & projets jeunes officiels",
-            "Période 5": "Bilan annuel & rencontres de clôture"
-          }
+          annualPlan: [
+            { period: "Période 1 (Sept-Oct)", theme: "Prise de contact, constitution des équipes & fondamentaux", goal: "Lancement des inscriptions et 1re journée amicale" },
+            { period: "Période 2 (Nov-Déc)", theme: "Transitions attaque-défense & jeu rapide", goal: "Phase qualificative District" },
+            { period: "Période 3 (Janv-Fév)", theme: "Défense étagée & gestion des temps forts", goal: "Finales District / Inter-districts" },
+            { period: "Période 4 (Mars-Avr)", theme: "Formats tournois & arbitrage jeunes officiels", goal: "Championnat Académique" },
+            { period: "Période 5 (Mai-Juin)", theme: "Tournoi de fin d'année & beach / extérieur", goal: "Bilan annuel et fête de l'AS" }
+          ]
         },
         {
           id: "as2",
-          name: "AS Badminton",
+          name: "AS Escalade",
           members: [
-            { id: "am10", name: "Maya" },
-            { id: "am11", name: "Chloé" },
-            { id: "am12", name: "Lucas" }
+            { id: "am10", name: "Léo" },
+            { id: "am11", name: "Maya" },
+            { id: "am12", name: "Chloé" }
           ],
-          sessions: [
-            {
-              id: "ass21",
-              date: today,
-              theme: "Déplacements & jeu long/court",
-              notes: "Travail régulier sur la qualité du replacement.",
-              attendance: { am10: "P", am11: "A", am12: "P" }
-            }
-          ],
+          themesByDate: {
+            [today]: "Lecture de voie & gestuelle en dalle"
+          },
+          attendanceByDate: {
+            [today]: { am10: "P", am11: "P", am12: "D" }
+          },
           competitions: [],
-          forecast: {
-            "Période 1": "Prise en main & règles de jeu",
-            "Période 2": "Rencontres simples & doubles",
-            "Période 3": "Compétitions par équipes",
-            "Période 4": "Perfectionnement tactique",
-            "Période 5": "Tournoi de fin d'année"
-          }
+          annualPlan: [
+            { period: "Période 1 (Sept-Oct)", theme: "Sécurité, assurage en moulinette et autonomie", goal: "Validation passeport sécurité" },
+            { period: "Période 2 (Nov-Déc)", theme: "Technique de pieds et équilibre", goal: "Rencontre amicale bloc/difficulté" },
+            { period: "Période 3 (Janv-Fév)", theme: "Initiation grimpe en tête", goal: "Qualification District" },
+            { period: "Période 4 (Mars-Avr)", theme: "Endurance de force & voies cotées", goal: "Finale Académique" },
+            { period: "Période 5 (Mai-Juin)", theme: "Sortie falaise / perfectionnement", goal: "Bilan de fin d'année" }
+          ]
         }
       ]
     };
@@ -1207,115 +1252,1212 @@
   let state = null;
   let memoFilterHorizon = "all";
   let memoFilterCategory = "all";
-  let lastRemovedMemo = null;
-  let undoTimer = null;
 
   /* =========================================================
-     3. ANNULATION (UNDO) SUR SUPPRESSION / RETRAIT DE MÉMO
+     DICTÉE & LECTURE VOCALE OPTIONNELLE
      ========================================================= */
-  function removeMemoWithUndo(memoId, reasonLabel) {
-    const idx = state.memos.findIndex(m => m.id === memoId);
-    if (idx === -1) return;
-    const removed = state.memos[idx];
-    lastRemovedMemo = { item: removed, index: idx };
-    state.memos.splice(idx, 1);
-
-    storageAdapter.save(state).then(() => {
-      renderAll();
-      showUndoToast(`${reasonLabel || "Mémo retiré"} : « ${removed.text} »`);
-    });
-  }
-
-  function showUndoToast(message) {
-    const toast = document.getElementById("undoToast");
-    const txt = document.getElementById("undoToastText");
-    if (!toast || !txt) return;
-    txt.textContent = message;
-    toast.classList.add("visible");
-
-    if (undoTimer) clearTimeout(undoTimer);
-    undoTimer = setTimeout(() => {
-      toast.classList.remove("visible");
-      lastRemovedMemo = null;
-    }, 8000);
-  }
-
-  async function undoLastMemoRemoval() {
-    if (!lastRemovedMemo) return;
-    const { item, index } = lastRemovedMemo;
-    const insertAt = Math.min(Math.max(0, index), state.memos.length);
-    state.memos.splice(insertAt, 0, item);
-    lastRemovedMemo = null;
-    if (undoTimer) clearTimeout(undoTimer);
-    document.getElementById("undoToast").classList.remove("visible");
-    await storageAdapter.save(state);
-    renderAll();
-  }
-
-  /* =========================================================
-     4. DICTÉE & BRIEFING VOCAL
-     ========================================================= */
-  function startVoiceDictation(buttonEl, onResultCallback) {
+  function startDictation(btn, callback) {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
-      const manual = window.prompt("Dictée non disponible sur ce navigateur. Saisir le texte :");
-      if (manual && manual.trim()) onResultCallback(manual.trim());
+      const txt = window.prompt("Dictée non disponible sur ce navigateur. Saisis ton texte :");
+      if (txt && txt.trim()) callback(txt.trim());
       return;
     }
     try {
       const rec = new SpeechRec();
       rec.lang = "fr-FR";
       rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      if (buttonEl) buttonEl.classList.add("mic-active");
-
-      rec.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        if (transcript) onResultCallback(transcript.trim());
+      if (btn) btn.classList.add("mic-active");
+      rec.onresult = (ev) => {
+        const res = ev.results[0][0].transcript;
+        if (res) callback(res.trim());
       };
-      rec.onerror = () => {
-        if (buttonEl) buttonEl.classList.remove("mic-active");
-      };
-      rec.onend = () => {
-        if (buttonEl) buttonEl.classList.remove("mic-active");
-      };
+      rec.onerror = () => btn && btn.classList.remove("mic-active");
+      rec.onend = () => btn && btn.classList.remove("mic-active");
       rec.start();
     } catch (e) {
-      if (buttonEl) buttonEl.classList.remove("mic-active");
-      showBanner("Accès micro refusé ou indisponible.");
+      if (btn) btn.classList.remove("mic-active");
+      showBanner("Accès au micro bloqué par le navigateur.");
     }
   }
 
-  function populateVoices() {
-    const sel = document.getElementById("voiceSelect");
-    if (!sel || !window.speechSynthesis) return;
-    const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("fr"));
-    sel.innerHTML = "";
-    if (voices.length === 0) {
-      const opt = document.createElement("option");
-      opt.value = "";
-      opt.textContent = "Voix FR par défaut";
-      sel.appendChild(opt);
+  function speakDailyBriefing() {
+    if (!state.settings.voiceEnabled || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const d = state.selectedDate;
+    const slots = state.slotsByDate[d] || [];
+    const dayMemos = state.memos.filter(m => m.horizon === "jour");
+    const lines = ["Bonjour. Voici ton programme du jour."];
+    if (state.holidays.includes(d)) {
+      lines.push("La journée est marquée comme banalisée ou vacances.");
+    } else if (slots.length === 0) {
+      lines.push("Aucun créneau enregistré aujourd'hui.");
+    } else {
+      slots.forEach(sl => {
+        const cls = state.classes.find(c => c.id === sl.classId);
+        let msg = `${sl.time},${sl.title}`;
+        if (cls) {
+          msg += ` avec ${cls.name}.`; const carry = getLatestCarryOver(cls); if (carry) msg += ` Rappel : ${carry}`;
+        }
+        lines.push(msg);
+      });
+    }
+    if (dayMemos.length > 0) {
+      lines.push("Mémos du jour : " + dayMemos.map(m => m.text).join(". ") + ".");
+    }
+    const u = new SpeechSynthesisUtterance(lines.join(" "));
+    u.lang = "fr-FR";
+    u.rate = parseFloat(state.settings.voiceRate || 1.05);
+    window.speechSynthesis.speak(u);
+  }
+
+  /* =========================================================
+     HELPERS MÉTIER
+     ========================================================= */
+  function getActiveClass() {
+    return state.classes.find(c => c.id === state.activeClassId) || state.classes[0];
+  }
+
+  function getActiveSequence(cls) {
+    if (!cls) return null;
+    return cls.sequences.find(s => s.id === state.activeSequenceId) || cls.sequences[0];
+  }
+
+  function getActiveAs() {
+    return state.asList.find(a => a.id === state.activeAsId) || state.asList[0];
+  }
+
+  function getLatestCarryOver(cls) {
+    if (!cls || !cls.sequences.length) return "";
+    const seq = cls.sequences[cls.sequences.length - 1];
+    for (let i = seq.sessions.length - 1; i >= 0; i--) {
+      if (seq.sessions[i].carryOverToNext && seq.sessions[i].carryOverToNext.trim()) {
+        return seq.sessions[i].carryOverToNext.trim();
+      }
+    }
+    return "";
+  }
+
+  function computeSchoolPeriod(iso) {
+    const m = parseInt(iso.slice(5, 7), 10);
+    if (m === 9 || m === 10) return "Période 1";
+    if (m === 11 || m === 12) return "Période 2";
+    if (m === 1 || m === 2) return "Période 3";
+    if (m === 3 || m === 4) return "Période 4";
+    return "Période 5";
+  }
+
+  function formatFullDate(iso) {
+    try {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function shiftDate(iso, delta) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + delta);
+    const off = dt.getTimezoneOffset();
+    return new Date(dt.getTime() - off * 60000).toISOString().slice(0, 10);
+  }
+
+  /* =========================================================
+     RENDUS DES 5 VUES
+     ========================================================= */
+  function renderAll() {
+    document.getElementById("memoBadge").textContent = state.memos.length;
+    renderAgendaView();
+    renderClassesView();
+    renderEvalView();
+    renderAsView();
+    renderSyncView();
+    renderMemoModal();
+  }
+
+  function renderAgendaView() {
+    const vToggle = document.getElementById("voiceEnabledToggle");
+    const vArea = document.getElementById("voiceControlsArea");
+    const vTxt = document.getElementById("voiceStatusText");
+    vToggle.checked = !!state.settings.voiceEnabled;
+    vArea.style.display = state.settings.voiceEnabled ? "flex" : "none";
+    vTxt.textContent = state.settings.voiceEnabled ? "Activé (lecture manuelle)" : "Silencieux par défaut";
+    document.getElementById("voiceRateSelect").value = String(state.settings.voiceRate || 1.05);
+
+    const d = state.selectedDate;
+    document.getElementById("selectedDateInput").value = d;
+    document.getElementById("dayLabelFull").textContent = formatFullDate(d);
+    document.getElementById("schoolPeriodTag").textContent = computeSchoolPeriod(d);
+    const isHol = state.holidays.includes(d);
+    document.getElementById("holidayToggle").checked = isHol;
+
+    const slotClsSel = document.getElementById("newSlotClass");
+    slotClsSel.innerHTML = `<option value="">— Sans classe —</option>` +
+      state.classes.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+
+    const container = document.getElementById("dailySlotsContainer");
+    if (isHol) {
+      container.innerHTML = `<div class="muted" style="padding:10px; background:var(--bg); border-radius:9px;">Journée marquée comme vacances / fériée / banalisée.</div>`;
+    } else {
+      const slots = state.slotsByDate[d] || [];
+      if (!slots.length) {
+        container.innerHTML = `<div class="muted">Aucun créneau planifié pour cette date.</div>`;
+      } else {
+        container.innerHTML = slots.map(sl => {
+          const cls = state.classes.find(c => c.id === sl.classId);
+          const carry = cls ? getLatestCarryOver(cls) : "";
+          const catLabel = sl.category === "as" ? "AS" : sl.category === "divers" ? "Divers" : "Cours";
+          return `
+            <div class="item-box">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <span class="tag tag-${sl.category}">${catLabel}</span>
+                  <strong style="color:var(--primary); font-size:0.84rem; margin-left:6px;">${sl.time}</strong>
+                  <div style="font-weight:700; margin-top:3px;">${sl.title}${cls ? `• <span style="color:var(--primary)">${cls.name}</span>` : ""}</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  ${cls ? `<button type="button" class="btn btn-sm btn-green" data-open-class="${cls.id}">Ouvrir</button>` : ""}
+                  <button type="button" class="btn btn-sm btn-red" data-del-slot="${sl.id}">✕</button>
+                </div>
+              </div>
+              ${carry ? `<div class="inter-course-box"><strong>🔗 Rappel séance précédente :</strong> ${carry}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    const dayMemos = state.memos.filter(m => m.horizon === "jour");
+    const prevBox = document.getElementById("dailyMemosPreview");
+    if (!dayMemos.length) {
+      prevBox.innerHTML = `<div class="muted">Aucun mémo sur l'horizon Jour.</div>`;
+    } else {
+      prevBox.innerHTML = dayMemos.map(m => `
+        <div class="todo-item">
+          <input type="checkbox" style="width:20px; height:20px; accent-color:var(--green);" data-remove-memo="${m.id}" />
+          <div style="flex:1;">
+            <div>${m.text}</div>
+            <span class="tag tag-${m.category}">${m.category}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-red" data-remove-memo-btn="${m.id}">✕</button>
+        </div>
+      `).join("");
+    }
+  }
+
+  function renderClassesView() {
+    const clsSel = document.getElementById("classSelect");
+    clsSel.innerHTML = state.classes.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+    const cls = getActiveClass();
+    if (!cls) return;
+    state.activeClassId = cls.id;
+    clsSel.value = cls.id;
+
+    const seqSel = document.getElementById("sequenceSelect");
+    seqSel.innerHTML = cls.sequences.map(s => `<option value="${s.id}">${s.title}</option>`).join("");
+    const seq = getActiveSequence(cls);
+    if (!seq) return;
+    state.activeSequenceId = seq.id;
+    seqSel.value = seq.id;
+
+    const sesSel = document.getElementById("sessionSelect");
+    sesSel.innerHTML = seq.sessions.map((s, idx) => `<option value="${idx}">${s.label}</option>`).join("");
+    if (state.activeSessionIndex >= seq.sessions.length) state.activeSessionIndex = seq.sessions.length - 1;
+    if (state.activeSessionIndex < 0) state.activeSessionIndex = 0;
+    sesSel.value = String(state.activeSessionIndex);
+
+    const session = seq.sessions[state.activeSessionIndex];
+    const prevSession = state.activeSessionIndex > 0 ? seq.sessions[state.activeSessionIndex - 1] : null;
+
+    // Liaison N-1 -> N
+    document.getElementById("inheritedNoteBox").textContent =
+      (prevSession && prevSession.carryOverToNext && prevSession.carryOverToNext.trim())
+        ? prevSession.carryOverToNext
+        : "Aucune consigne héritée de la séance précédente.";
+
+    document.getElementById("nextSessionNoteInput").value = session.carryOverToNext || "";
+
+    // Encart Notes de séance
+    const notesList = document.getElementById("sessionNotesList");
+    const notes = session.sessionNotes || [];
+    if (!notes.length) {
+      notesList.innerHTML = `<div class="muted">Aucune note enregistrée sur cette séance.</div>`;
+    } else {
+      notesList.innerHTML = notes.map((n, i) => `
+        <div class="item-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div><strong>[${n.time}]</strong>${n.text}</div>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="btn btn-sm btn-amber" data-note-to-memo="${i}" title="Envoyer vers mémos">📌</button>
+            <button type="button" class="btn btn-sm btn-red" data-del-snote="${i}">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Grille élèves
+    const levels = ["N1", "N2", "N3", "N4", "Abs", "Disp"];
+    document.getElementById("studentsGrid").innerHTML = cls.students.map(st => {
+      const g = (session.grades && session.grades[st.id]) || "";
+      const ob = (session.obs && session.obs[st.id]) || "";
+      return `
+        <div class="item-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>${st.name}</strong>
+            <div class="grade-btns">
+              ${levels.map(lv => `
+                <button type="button" class="g-btn ${g === lv ? "sel-" + lv : ""}" data-student="${st.id}" data-grade="${lv}">${lv}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <input type="text" placeholder="Observation ${st.name}..." value="${ob.replace(/"/g, "&quot;")}" data-student-obs="${st.id}" />
+            <button type="button" class="btn btn-sm btn-red" data-dictate-obs="${st.id}">🎙️</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderEvalView() {
+    const cls = getActiveClass();
+    const seq = getActiveSequence(cls);
+    if (!cls || !seq) return;
+
+    document.getElementById("evalHeaderInfo").textContent = `${cls.name} —${seq.title} (${seq.sessions.length} séance${seq.sessions.length > 1 ? "s" : ""})`;
+
+    // 1. Tableau récapitulatif évaluation
+    const tableHtml = `
+      <div style="overflow-x:auto;">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Élève</th>
+              ${seq.sessions.map((_, i) => `<th>S${i + 1}</th>`).join("")}
+              <th>Dernier repère</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cls.students.map(st => {
+              let lastGrade = "—";
+              const cells = seq.sessions.map(ses => {
+                const g = (ses.grades && ses.grades[st.id]) || "—";
+                if (g !== "—" && g !== "Abs" && g !== "Disp") lastGrade = g;
+                return `<td><strong>${g}</strong></td>`;
+              }).join("");
+              return `<tr><td><strong>${st.name}</strong></td>${cells}<td><span class="tag tag-cours">${lastGrade}</span></td></tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+    document.getElementById("evalRecapTableContainer").innerHTML = tableHtml;
+
+    // 2. Récapitulatif de toutes les notes de séance de la séquence
+    const allNotesHtml = seq.sessions.map((ses, idx) => {
+      const notes = ses.sessionNotes || [];
+      if (!notes.length) return "";
+      return `
+        <div class="item-box">
+          <strong>${ses.label}</strong>
+          <ul style="margin:6px 0 0 18px; padding:0;">
+            ${notes.map(n => `<li><span class="muted">[${n.time}]</span> ${n.text}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }).filter(Boolean).join("");
+    document.getElementById("sequenceNotesRecapContainer").innerHTML =
+      allNotesHtml || `<div class="muted">Aucune note de séance enregistrée sur cette séquence.</div>`;
+
+    // 3. Encart Appréciations
+    if (!seq.appreciations) seq.appreciations = {};
+    document.getElementById("appreciationsContainer").innerHTML = cls.students.map(st => {
+      const trail = seq.sessions.map((ses, idx) => {
+        const g = (ses.grades && ses.grades[st.id]) || "";
+        const o = (ses.obs && ses.obs[st.id]) || "";
+        return (g || o) ? `S${idx + 1}: ${g}${o}`.trim() : "";
+      }).filter(Boolean).join(" • ");
+      const val = seq.appreciations[st.id] || "";
+      return `
+        <div class="item-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong>${st.name}</strong>
+            <button type="button" class="btn btn-sm btn-green" data-copy-app="${st.id}">📋 Copier</button>
+          </div>
+          <div class="muted" style="margin-bottom:6px;">Repères : ${trail || "Aucune trace enregistrée"}</div>
+          <textarea data-app-text="${st.id}" placeholder="Appréciation pour ${st.name}...">${val}</textarea>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderAsView() {
+    const asSel = document.getElementById("asSelect");
+    asSel.innerHTML = state.asList.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
+    const asObj = getActiveAs();
+    if (!asObj) return;
+    state.activeAsId = asObj.id;
+    asSel.value = asObj.id;
+
+    const d = state.asSessionDate || todayISO();
+    document.getElementById("asSessionDateInput").value = d;
+
+    // Thème de la leçon
+    document.getElementById("asLessonThemeInput").value = (asObj.themesByDate && asObj.themesByDate[d]) || "";
+
+    // Présences du jour + cumul annuel
+    if (!asObj.attendanceByDate) asObj.attendanceByDate = {};
+    if (!asObj.attendanceByDate[d]) asObj.attendanceByDate[d] = {};
+    const dayAtt = asObj.attendanceByDate[d];
+
+    let presentCount = 0;
+    asObj.members.forEach(m => { if (dayAtt[m.id] === "P") presentCount++; });
+    document.getElementById("asAttendanceStats").textContent =
+      `Présents ce jour : ${presentCount} /${asObj.members.length} licenciés`;
+
+    const statuses = [
+      { code: "P", label: "Présent" },
+      { code: "A", label: "Absent" },
+      { code: "D", label: "Dispensé" }
+    ];
+
+    document.getElementById("asAttendanceTableContainer").innerHTML = `
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th>Licencié</th>
+            <th>Statut séance</th>
+            <th>Présences année</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${asObj.members.map(m => {
+            const cur = dayAtt[m.id] || "";
+            let totalP = 0;
+            Object.values(asObj.attendanceByDate).forEach(rec => {
+              if (rec && rec[m.id] === "P") totalP++;
+            });
+            return `
+              <tr>
+                <td><strong>${m.name}</strong></td>
+                <td>
+                  <div class="grade-btns">
+                    ${statuses.map(st => `
+                      <button type="button" class="g-btn ${cur === st.code ? "sel-" + st.code : ""}" data-as-member="${m.id}" data-as-status="${st.code}">${st.label}</button>
+                    `).join("")}
+                  </div>
+                </td>
+                <td><strong>${totalP}</strong> séance${totalP > 1 ? "s" : ""}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+
+    // Compétitions
+    const comps = asObj.competitions || [];
+    const compList = document.getElementById("asCompetitionsList");
+    if (!comps.length) {
+      compList.innerHTML = `<div class="muted">Aucune compétition planifiée pour ${asObj.name}.</div>`;
+    } else {
+      compList.innerHTML = comps.map((c, idx) => `
+        <div class="item-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <span class="tag tag-as">${c.date}</span>
+              <strong style="margin-left:6px;">${c.title}</strong>
+              <div class="muted" style="margin-top:3px;">📍 ${c.location || "Lieu à préciser"}</div>
+              ${c.notes ? `<div style="font-size:0.84rem; margin-top:4px;">${c.notes}</div>` : ""}
+            </div>
+            <button type="button" class="btn btn-sm btn-red" data-del-comp="${idx}">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Prévisionnel annuel
+    const plan = asObj.annualPlan || [];
+    document.getElementById("asAnnualPlanContainer").innerHTML = plan.map((row, idx) => `
+      <div class="item-box">
+        <div style="font-weight:700; color:var(--primary); margin-bottom:6px;">${row.period}</div>
+        <div style="margin-bottom:6px;">
+          <label class="muted">Thème de cycle / contenus</label>
+          <input type="text" data-plan-theme="${idx}" value="${(row.theme || "").replace(/"/g, "&quot;")}" />
+        </div>
+        <div>
+          <label class="muted">Objectif / Échéance compétition</label>
+          <input type="text" data-plan-goal="${idx}" value="${(row.goal || "").replace(/"/g, "&quot;")}" />
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderSyncView() {
+    document.getElementById("storageEngineInfo").textContent =
+      `Moteur actif : ${activeStorageMode} • Dernière sauvegarde : ${new Date(state.updatedAt).toLocaleString("fr-FR")}`;
+  }
+
+  function renderMemoModal() {
+    const list = document.getElementById("memoListContainer");
+    const filtered = state.memos.filter(m => {
+      if (memoFilterHorizon !== "all" && m.horizon !== memoFilterHorizon) return false;
+      if (memoFilterCategory !== "all" && m.category !== memoFilterCategory) return false;
+      return true;
+    });
+    if (!filtered.length) {
+      list.innerHTML = `<div class="muted" style="text-align:center; padding:16px;">Aucun mémo pour ce filtre.</div>`;
       return;
     }
-    voices.forEach(v => {
-      const opt = document.createElement("option");
-      opt.value = v.name;
-      opt.textContent = v.name.replace(/Microsoft |Google |Apple /g, "");
-      if (state && state.settings.voiceName === v.name) opt.selected = true;
-      sel.appendChild(opt);
+    list.innerHTML = filtered.map(m => `
+      <div class="todo-item">
+        <input type="checkbox" style="width:20px; height:20px; accent-color:var(--green);" data-remove-memo="${m.id}" />
+        <div style="flex:1;">
+          <div style="font-weight:600;">${m.text}</div>
+          <div style="margin-top:4px; display:flex; gap:6px;">
+            <span class="tag tag-${m.horizon}">${m.horizon}</span>
+            <span class="tag tag-${m.category}">${m.category}</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-red" data-remove-memo-btn="${m.id}">✕</button>
+      </div>
+    `).join("");
+  }
+
+  /* =========================================================
+     SUPPRESSION DE MÉMO AVEC ANNULATION (UNDO)
+     ========================================================= */
+  async function deleteMemoWithUndo(memoId) {
+    const idx = state.memos.findIndex(m => m.id === memoId);
+    if (idx === -1) return;
+    const [removed] = state.memos.splice(idx, 1);
+    await storageAdapter.save(state);
+    renderAll();
+    triggerUndoToast(removed, idx);
+  }
+
+  /* =========================================================
+     BRANCHEMENT DE TOUS LES ÉVÉNEMENTS
+     ========================================================= */
+  function bindEvents() {
+    // Navigation principale
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-view");
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + target).classList.add("active");
+        renderAll();
+      });
+    });
+
+    // Sous-onglets Classes
+    document.querySelectorAll("[data-cls-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sub = btn.getAttribute("data-cls-sub");
+        document.querySelectorAll("[data-cls-sub]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("cls-sub-eleves").style.display = sub === "eleves" ? "block" : "none";
+        document.getElementById("cls-sub-notes").style.display = sub === "notes" ? "block" : "none";
+      });
+    });
+
+    // Sous-onglets Évaluation
+    document.querySelectorAll("[data-eval-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sub = btn.getAttribute("data-eval-sub");
+        document.querySelectorAll("[data-eval-sub]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("eval-sub-recap").style.display = sub === "recap" ? "block" : "none";
+        document.getElementById("eval-sub-appreciations").style.display = sub === "appreciations" ? "block" : "none";
+        document.getElementById("eval-sub-linkedin").style.display = sub === "linkedin" ? "block" : "none";
+        renderEvalView();
+      });
+    });
+
+    // Sous-onglets Multi-AS
+    document.querySelectorAll("[data-as-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sub = btn.getAttribute("data-as-sub");
+        document.querySelectorAll("[data-as-sub]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("as-sub-presence").style.display = sub === "presence" ? "block" : "none";
+        document.getElementById("as-sub-competitions").style.display = sub === "competitions" ? "block" : "none";
+        document.getElementById("as-sub-annuel").style.display = sub === "annuel" ? "block" : "none";
+        renderAsView();
+      });
+    });
+
+    // Modale Mémos + Undo
+    document.getElementById("openMemoModalBtn").addEventListener("click", () => {
+      document.getElementById("memoModal").classList.add("open");
+      renderMemoModal();
+    });
+    document.getElementById("openMemosFromBriefingBtn").addEventListener("click", () => {
+      document.getElementById("memoModal").classList.add("open");
+      renderMemoModal();
+    });
+    document.getElementById("closeMemoModalBtn").addEventListener("click", () => {
+      document.getElementById("memoModal").classList.remove("open");
+    });
+
+    document.getElementById("undoDeleteBtn").addEventListener("click", async () => {
+      if (!lastDeletedMemoStack.length) return;
+      const last = lastDeletedMemoStack.pop();
+      const insertAt = Math.min(last.index, state.memos.length);
+      state.memos.splice(insertAt, 0, last.memo);
+      await storageAdapter.save(state);
+      renderAll();
+      if (!lastDeletedMemoStack.length) {
+        document.getElementById("undoToast").classList.remove("show");
+      }
+    });
+
+    document.querySelectorAll("#horizonFilters .pill").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll("#horizonFilters .pill").forEach(x => x.classList.remove("active-amber"));
+        p.classList.add("active-amber");
+        memoFilterHorizon = p.getAttribute("data-horizon");
+        renderMemoModal();
+      });
+    });
+
+    document.querySelectorAll("#categoryFilters .pill").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll("#categoryFilters .pill").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+        memoFilterCategory = p.getAttribute("data-cat");
+        renderMemoModal();
+      });
+    });
+
+    document.getElementById("addMemoBtn").addEventListener("click", async () => {
+      const inp = document.getElementById("newMemoText");
+      const text = inp.value.trim();
+      if (!text) return;
+      state.memos.unshift({
+        id: "m_" + Date.now(),
+        horizon: document.getElementById("newMemoHorizon").value,
+        category: document.getElementById("newMemoCategory").value,
+        text
+      });
+      inp.value = "";
+      await storageAdapter.save(state);
+      renderAll();
+    });
+
+    document.getElementById("dictateMemoBtn").addEventListener("click", (e) => {
+      startDictation(e.currentTarget, (txt) => {
+        document.getElementById("newMemoText").value = txt;
+      });
+    });
+
+    document.body.addEventListener("change", (e) => {
+      const remId = e.target.getAttribute("data-remove-memo");
+      if (remId && e.target.checked) deleteMemoWithUndo(remId);
+    });
+
+    document.body.addEventListener("click", (e) => {
+      const remBtnId = e.target.getAttribute("data-remove-memo-btn");
+      if (remBtnId) deleteMemoWithUndo(remBtnId);
+    });
+
+    // Briefing vocal
+    document.getElementById("voiceEnabledToggle").addEventListener("change", async (e) => {
+      state.settings.voiceEnabled = e.target.checked;
+      if (!e.target.checked && window.speechSynthesis) window.speechSynthesis.cancel();
+      await storageAdapter.save(state);
+      renderAgendaView();
+    });
+    document.getElementById("speakBriefingBtn").addEventListener("click", speakDailyBriefing);
+    document.getElementById("stopBriefingBtn").addEventListener("click", () => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    });
+    document.getElementById("voiceRateSelect").addEventListener("change", async (e) => {
+      state.settings.voiceRate = parseFloat(e.target.value);
+      await storageAdapter.save(state);
+    });
+
+    // Agenda date & créneaux
+    document.getElementById("selectedDateInput").addEventListener("change", async (e) => {
+      if (e.target.value) {
+        state.selectedDate = e.target.value;
+        await storageAdapter.save(state);
+        renderAgendaView();
+      }
+    });
+    document.getElementById("prevDayBtn").addEventListener("click", async () => {
+      state.selectedDate = shiftDate(state.selectedDate, -1);
+      await storageAdapter.save(state);
+      renderAgendaView();
+    });
+    document.getElementById("nextDayBtn").addEventListener("click", async () => {
+      state.selectedDate = shiftDate(state.selectedDate, 1);
+      await storageAdapter.save(state);
+      renderAgendaView();
+    });
+    document.getElementById("todayBtn").addEventListener("click", async () => {
+      state.selectedDate = todayISO();
+      await storageAdapter.save(state);
+      renderAgendaView();
+    });
+    document.getElementById("holidayToggle").addEventListener("change", async (e) => {
+      const d = state.selectedDate;
+      if (e.target.checked && !state.holidays.includes(d)) state.holidays.push(d);
+      if (!e.target.checked) state.holidays = state.holidays.filter(x => x !== d);
+      await storageAdapter.save(state);
+      renderAgendaView();
+    });
+
+    document.getElementById("toggleAddSlotBtn").addEventListener("click", () => {
+      const f = document.getElementById("addSlotForm");
+      f.style.display = f.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("saveNewSlotBtn").addEventListener("click", async () => {
+      const d = state.selectedDate;
+      if (!state.slotsByDate[d]) state.slotsByDate[d] = [];
+      state.slotsByDate[d].push({
+        id: "sl_" + Date.now(),
+        category: document.getElementById("newSlotCategory").value,
+        time: document.getElementById("newSlotTime").value.trim() || "08h30 - 10h00",
+        classId: document.getElementById("newSlotClass").value,
+        title: document.getElementById("newSlotTitle").value.trim() || "Séance EPS"
+      });
+      document.getElementById("newSlotTitle").value = "";
+      document.getElementById("addSlotForm").style.display = "none";
+      await storageAdapter.save(state);
+      renderAgendaView();
+    });
+
+    document.getElementById("dailySlotsContainer").addEventListener("click", async (e) => {
+      const delId = e.target.getAttribute("data-del-slot");
+      if (delId) {
+        const d = state.selectedDate;
+        state.slotsByDate[d] = (state.slotsByDate[d] || []).filter(s => s.id !== delId);
+        await storageAdapter.save(state);
+        renderAgendaView();
+        return;
+      }
+      const openClsId = e.target.getAttribute("data-open-class");
+      if (openClsId) {
+        state.activeClassId = openClsId;
+        const cls = getActiveClass();
+        if (cls && cls.sequences.length) {
+          const seq = cls.sequences[cls.sequences.length - 1];
+          state.activeSequenceId = seq.id;
+          state.activeSessionIndex = Math.max(0, seq.sessions.length - 1);
+        }
+        await storageAdapter.save(state);
+        document.querySelector('.nav-btn[data-view="classes"]').click();
+      }
+    });
+
+    // Classes, séquences, séances
+    document.getElementById("toggleAddClassBtn").addEventListener("click", () => {
+      const f = document.getElementById("addClassForm");
+      f.style.display = f.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("saveNewClassBtn").addEventListener("click", async () => {
+      const name = document.getElementById("newClassName").value.trim();
+      if (!name) return;
+      const names = document.getElementById("newClassStudents").value.split(",").map(s => s.trim()).filter(Boolean);
+      const students = (names.length ? names : ["Élève 1", "Élève 2", "Élève 3"]).map((n, i) => ({
+        id: "st_" + Date.now() + "_" + i,
+        name: n
+      }));
+      const newCls = {
+        id: "cls_" + Date.now(),
+        name,
+        students,
+        sequences: [{
+          id: "seq_" + Date.now(),
+          title: "Séquence 1",
+          appreciations: {},
+          sessions: [{ id: "ses_" + Date.now(), label: "Séance 1", grades: {}, obs: {}, sessionNotes: [], carryOverToNext: "" }]
+        }]
+      };
+      state.classes.push(newCls);
+      state.activeClassId = newCls.id;
+      state.activeSequenceId = newCls.sequences[0].id;
+      state.activeSessionIndex = 0;
+      document.getElementById("newClassName").value = "";
+      document.getElementById("newClassStudents").value = "";
+      document.getElementById("addClassForm").style.display = "none";
+      await storageAdapter.save(state);
+      renderAll();
+    });
+
+    document.getElementById("classSelect").addEventListener("change", async (e) => {
+      state.activeClassId = e.target.value;
+      const cls = getActiveClass();
+      if (cls && cls.sequences[0]) {
+        state.activeSequenceId = cls.sequences[0].id;
+        state.activeSessionIndex = 0;
+      }
+      await storageAdapter.save(state);
+      renderAll();
+    });
+
+    document.getElementById("sequenceSelect").addEventListener("change", async (e) => {
+      state.activeSequenceId = e.target.value;
+      state.activeSessionIndex = 0;
+      await storageAdapter.save(state);
+      renderAll();
+    });
+
+    document.getElementById("sessionSelect").addEventListener("change", async (e) => {
+      state.activeSessionIndex = parseInt(e.target.value, 10) || 0;
+      await storageAdapter.save(state);
+      renderClassesView();
+    });
+
+    document.getElementById("addSequenceBtn").addEventListener("click", async () => {
+      const title = window.prompt("Titre de la séquence (ex: Badminton — Simple) :");
+      if (!title || !title.trim()) return;
+      const cls = getActiveClass();
+      const newSeq = {
+        id: "seq_" + Date.now(),
+        title: title.trim(),
+        appreciations: {},
+        sessions: [{ id: "ses_" + Date.now(), label: "Séance 1", grades: {}, obs: {}, sessionNotes: [], carryOverToNext: "" }]
+      };
+      cls.sequences.push(newSeq);
+      state.activeSequenceId = newSeq.id;
+      state.activeSessionIndex = 0;
+      await storageAdapter.save(state);
+      renderAll();
+    });
+
+    document.getElementById("addSessionBtn").addEventListener("click", async () => {
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const label = window.prompt("Intitulé de la séance :", `Séance ${seq.sessions.length + 1}`);
+      if (!label || !label.trim()) return;
+      seq.sessions.push({ id: "ses_" + Date.now(), label: label.trim(), grades: {}, obs: {}, sessionNotes: [], carryOverToNext: "" });
+      state.activeSessionIndex = seq.sessions.length - 1;
+      await storageAdapter.save(state);
+      renderAll();
+    });
+
+    // Notes de séance & Liaison N+1
+    async function addSessionNote(txt) {
+      if (!txt) return;
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const ses = seq.sessions[state.activeSessionIndex];
+      if (!ses.sessionNotes) ses.sessionNotes = [];
+      ses.sessionNotes.unshift({ time: new Date().toTimeString().slice(0, 5), text: txt });
+      await storageAdapter.save(state);
+      renderClassesView();
+    }
+
+    document.getElementById("addSessionNoteBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newSessionNoteInput");
+      addSessionNote(inp.value.trim());
+      inp.value = "";
+    });
+    document.getElementById("dictateSessionNoteBtn").addEventListener("click", (e) => {
+      startDictation(e.currentTarget, (txt) => addSessionNote(txt));
+    });
+
+    document.getElementById("sessionNotesList").addEventListener("click", async (e) => {
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const ses = seq.sessions[state.activeSessionIndex];
+      const delIdx = e.target.getAttribute("data-del-snote");
+      if (delIdx !== null) {
+        ses.sessionNotes.splice(parseInt(delIdx, 10), 1);
+        await storageAdapter.save(state);
+        renderClassesView();
+        return;
+      }
+      const memoIdx = e.target.getAttribute("data-note-to-memo");
+      if (memoIdx !== null) {
+        const item = ses.sessionNotes[parseInt(memoIdx, 10)];
+        if (item) {
+          state.memos.unshift({ id: "m_" + Date.now(), horizon: "jour", category: "cours", text: `${cls.name} —${item.text}` });
+          await storageAdapter.save(state);
+          renderAll();
+          showBanner("Note ajoutée aux mémos.");
+        }
+      }
+    });
+
+    document.getElementById("dictateCarryOverBtn").addEventListener("click", (e) => {
+      startDictation(e.currentTarget, (txt) => {
+        const area = document.getElementById("nextSessionNoteInput");
+        area.value = (area.value ? area.value + " " : "") + txt;
+      });
+    });
+    document.getElementById("saveCarryOverBtn").addEventListener("click", async () => {
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const ses = seq.sessions[state.activeSessionIndex];
+      ses.carryOverToNext = document.getElementById("nextSessionNoteInput").value.trim();
+      await storageAdapter.save(state);
+      renderAgendaView();
+      showBanner("Consigne enregistrée pour la séance suivante.");
+    });
+    document.getElementById("carryToMemoBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("nextSessionNoteInput").value.trim();
+      if (!txt) return;
+      const cls = getActiveClass();
+      state.memos.unshift({ id: "m_" + Date.now(), horizon: "jour", category: "cours", text: `${cls.name} —${txt}` });
+      await storageAdapter.save(state);
+      renderAll();
+      showBanner("Consigne envoyée vers les mémos.");
+    });
+
+    // Suivi élèves & Dictée multiple
+    document.getElementById("studentsGrid").addEventListener("click", async (e) => {
+      const stId = e.target.getAttribute("data-student");
+      const grade = e.target.getAttribute("data-grade");
+      if (stId && grade) {
+        const cls = getActiveClass();
+        const seq = getActiveSequence(cls);
+        const ses = seq.sessions[state.activeSessionIndex];
+        if (!ses.grades) ses.grades = {};
+        ses.grades[stId] = ses.grades[stId] === grade ? "" : grade;
+        await storageAdapter.save(state);
+        renderClassesView();
+        return;
+      }
+      const dicId = e.target.getAttribute("data-dictate-obs");
+      if (dicId) {
+        startDictation(e.currentTarget, async (txt) => {
+          const cls = getActiveClass();
+          const seq = getActiveSequence(cls);
+          const ses = seq.sessions[state.activeSessionIndex];
+          if (!ses.obs) ses.obs = {};
+          ses.obs[dicId] = (ses.obs[dicId] ? ses.obs[dicId] + " ; " : "") + txt;
+          await storageAdapter.save(state);
+          renderClassesView();
+        });
+      }
+    });
+
+    document.getElementById("studentsGrid").addEventListener("change", async (e) => {
+      const stId = e.target.getAttribute("data-student-obs");
+      if (stId) {
+        const cls = getActiveClass();
+        const seq = getActiveSequence(cls);
+        const ses = seq.sessions[state.activeSessionIndex];
+        if (!ses.obs) ses.obs = {};
+        ses.obs[stId] = e.target.value;
+        await storageAdapter.save(state);
+      }
+    });
+
+    document.getElementById("batchDictateBtn").addEventListener("click", (e) => {
+      document.getElementById("batchDictateBox").style.display = "block";
+      startDictation(e.currentTarget, (txt) => {
+        document.getElementById("batchTextInput").value = txt;
+      });
+    });
+    document.getElementById("closeBatchBtn").addEventListener("click", () => {
+      document.getElementById("batchDictateBox").style.display = "none";
+    });
+    document.getElementById("applyBatchBtn").addEventListener("click", async () => {
+      const raw = document.getElementById("batchTextInput").value.trim();
+      if (!raw) return;
+      const cls = getActiveClass();
+      const seq = getActiveSequence(cls);
+      const ses = seq.sessions[state.activeSessionIndex];
+      if (!ses.grades) ses.grades = {};
+      if (!ses.obs) ses.obs = {};
+
+      const lower = raw.toLowerCase();
+      const positions = [];
+      cls.students.forEach(st => {
+        const idx = lower.indexOf(st.name.toLowerCase());
+        if (idx !== -1) positions.push({ st, idx });
+      });
+      positions.sort((a, b) => a.idx - b.idx);
+
+      positions.forEach((pos, i) => {
+        const end = i + 1 < positions.length ? positions[i + 1].idx : raw.length;
+        let seg = raw.slice(pos.idx + pos.st.name.length, end).replace(/^[,:\-\s]+|[,;\s]+$/g, "");
+        const gMatch = seg.match(/\b(N1|N2|N3|N4|Abs|Disp|niveau\s*[1-4])\b/i);
+        if (gMatch) {
+          let g = gMatch[1].toUpperCase().replace(/\s+/g, "");
+          if (g.startsWith("NIVEAU")) g = "N" + g.slice(-1);
+          if (g === "ABS") g = "Abs";
+          if (g === "DISP") g = "Disp";
+          ses.grades[pos.st.id] = g;
+          seg = seg.replace(gMatch[0], "").replace(/^[,:\-\s]+/, "").trim();
+        }
+        if (seg) {
+          ses.obs[pos.st.id] = (ses.obs[pos.st.id] ? ses.obs[pos.st.id] + " ; " : "") + seg;
+        }
+      });
+
+      document.getElementById("batchTextInput").value = "";
+      document.getElementById("batchDictateBox").style.display = "none";
+      await storageAdapter.save(state);
+      renderClassesView();
+    });
+
+    // Appréciations & Export LinkedIn
+    document.getElementById("appreciationsContainer").addEventListener("change", async (e) => {
+      const stId = e.target.getAttribute("data-app-text");
+      if (stId) {
+        const cls = getActiveClass();
+        const seq = getActiveSequence(cls);
+        if (!seq.appreciations) seq.appreciations = {};
+        seq.appreciations[stId] = e.target.value;
+        await storageAdapter.save(state);
+      }
+    });
+
+    document.getElementById("appreciationsContainer").addEventListener("click", (e) => {
+      const copyId = e.target.getAttribute("data-copy-app");
+      if (copyId) {
+        const area = document.querySelector(`[data-app-text="${copyId}"]`); if (area && navigator.clipboard) { navigator.clipboard.writeText(area.value); showBanner("Appréciation copiée dans le presse-papiers."); } } });  document.getElementById("autoDraftAllAppreciationsBtn").addEventListener("click", async () => { const cls = getActiveClass(); const seq = getActiveSequence(cls); if (!seq.appreciations) seq.appreciations = {}; cls.students.forEach(st => { if (seq.appreciations[st.id] && seq.appreciations[st.id].trim()) return; const grades = seq.sessions.map(s => s.grades && s.grades[st.id]).filter(g => g && g !== "Abs" && g !== "Disp"); const lastG = grades[grades.length - 1] \vert{}\vert{} ""; const notes = seq.sessions.map(s => s.obs && s.obs[st.id]).filter(Boolean).join(", "); let draft = "Participation sérieuse en EPS."; if (lastG === "N4") draft = "Très bon niveau d'acquisition et d'autonomie sur l'ensemble du cycle."; else if (lastG === "N3") draft = "Ensemble satisfaisant, les repères essentiels sont acquis."; else if (lastG === "N2") draft = "Des acquis en cours de construction, poursuivre les efforts de régularité."; else if (lastG === "N1") draft = "Des difficultés persistent, il faut gagner en régularité et en écoute des consignes."; if (notes) draft += ` (${notes}).`;
+        seq.appreciations[st.id] = draft;
+      });
+      await storageAdapter.save(state);
+      renderEvalView();
+    });
+
+    document.getElementById("generateLinkedinBtn").addEventListener("click", () => {
+      const src = document.getElementById("linkedinSourceSelect").value;
+      const tone = document.getElementById("linkedinToneSelect").value;
+      let text = "";
+
+      if (src === "sequence") {
+        const cls = getActiveClass();
+        const seq = getActiveSequence(cls);
+        const nbSessions = seq ? seq.sessions.length : 1;
+        const title = seq ? seq.title : "Cycle EPS";
+        if (tone === "terrain") {
+          text = `Retour de terrain en EPS : bilan de notre cycle « ${title} » mené sur ${nbSessions} séance${nbSessions > 1 ? "s" : ""}.\n\nL'enjeu principal : installer des repères simples, observables et sécurisants pour permettre à chaque élève de situer son niveau et de réguler sa pratique en autonomie.\n\nCe qui fait la différence sur le terrain : des situations lisibles, un feedback immédiat et une continuité d'une séance à l'autre.\n\n#EPS #Pédagogie #Enseignement #SportScolaire #Terrain`;
+        } else if (tone === "pedagogie") {
+          text = `Comment rendre les élèves acteurs de leurs apprentissages en EPS ?\n\nÀ travers le cycle « ${title} », l'objectif était de structurer des niveaux de maîtrise clairs pour favoriser l'auto-évaluation, l'entraide et la prise d'initiative.\n\nObserver, réguler, ajuster d'une séance sur l'autre : une approche pragmatique au service des progrès de chacun.\n\n#EPS #Éducation #Autonomie #ÉvaluationFormative`;
+        } else {
+          text = `Belle dynamique collective observée tout au long de notre séquence « ${title} ».\n\nEngagement, respect des règles de sécurité et coopération ont permis à chacun de franchir un cap au fil des séances.\n\n#EPS #Engagement #Collectif #Sport`;
+        }
+      } else {
+        const asObj = getActiveAs();
+        const asName = asObj ? asObj.name : "Association Sportive";
+        const nbMembers = asObj ? asObj.members.length : 0;
+        const nbComps = asObj && asObj.competitions ? asObj.competitions.length : 0;
+        text = `Vie de l'Association Sportive (${asName}) : point d'étape sur notre saison.\n\nAvec ${nbMembers} licenciés mobilisés régulièrement à l'entraînement et ${nbComps} échéance${nbComps > 1 ? "s" : ""} inscrite${nbComps > 1 ? "s" : ""} au calendrier, l'AS reste un formidable espace d'apprentissage, de responsabilisation et de cohésion.\n\nBravo aux élèves pour leur régularité et leur état d'esprit.\n\n#SportScolaire #UNSS #AssociationSportive #EPS #Engagement`;
+      }
+
+      document.getElementById("linkedinDraftTextarea").value = text;
+    });
+
+    document.getElementById("copyLinkedinBtn").addEventListener("click", () => {
+      const area = document.getElementById("linkedinDraftTextarea");
+      if (area && area.value.trim() && navigator.clipboard) {
+        navigator.clipboard.writeText(area.value);
+        showBanner("Brouillon LinkedIn copié.");
+      }
+    });
+
+    // Gestion Multi-AS
+    document.getElementById("toggleAddAsBtn").addEventListener("click", () => {
+      const f = document.getElementById("addAsForm");
+      f.style.display = f.style.display === "none" ? "block" : "none";
+    });
+
+    document.getElementById("saveNewAsBtn").addEventListener("click", async () => {
+      const name = document.getElementById("newAsName").value.trim();
+      if (!name) return;
+      const names = document.getElementById("newAsStudents").value.split(",").map(s => s.trim()).filter(Boolean);
+      const members = (names.length ? names : ["Licencié 1", "Licencié 2"]).map((n, i) => ({
+        id: "am_" + Date.now() + "_" + i,
+        name: n
+      }));
+      const newAs = {
+        id: "as_" + Date.now(),
+        name,
+        members,
+        themesByDate: {},
+        attendanceByDate: {},
+        competitions: [],
+        annualPlan: [
+          { period: "Période 1 (Sept-Oct)", theme: "", goal: "" },
+          { period: "Période 2 (Nov-Déc)", theme: "", goal: "" },
+          { period: "Période 3 (Janv-Fév)", theme: "", goal: "" },
+          { period: "Période 4 (Mars-Avr)", theme: "", goal: "" },
+          { period: "Période 5 (Mai-Juin)", theme: "", goal: "" }
+        ]
+      };
+      state.asList.push(newAs);
+      state.activeAsId = newAs.id;
+      document.getElementById("newAsName").value = "";
+      document.getElementById("newAsStudents").value = "";
+      document.getElementById("addAsForm").style.display = "none";
+      await storageAdapter.save(state);
+      renderAsView();
+    });
+
+    document.getElementById("asSelect").addEventListener("change", async (e) => {
+      state.activeAsId = e.target.value;
+      await storageAdapter.save(state);
+      renderAsView();
+    });
+
+    document.getElementById("asSessionDateInput").addEventListener("change", async (e) => {
+      if (e.target.value) {
+        state.asSessionDate = e.target.value;
+        await storageAdapter.save(state);
+        renderAsView();
+      }
+    });
+
+    document.getElementById("dictateAsThemeBtn").addEventListener("click", (e) => {
+      startDictation(e.currentTarget, (txt) => {
+        document.getElementById("asLessonThemeInput").value = txt;
+      });
+    });
+
+    document.getElementById("saveAsThemeBtn").addEventListener("click", async () => {
+      const asObj = getActiveAs();
+      const d = state.asSessionDate || todayISO();
+      if (!asObj.themesByDate) asObj.themesByDate = {};
+      asObj.themesByDate[d] = document.getElementById("asLessonThemeInput").value.trim();
+      await storageAdapter.save(state);
+      showBanner("Thème de séance AS enregistré.");
+    });
+
+    document.getElementById("addAsMemberBtn").addEventListener("click", async () => {
+      const name = window.prompt("Prénom du licencié à ajouter :");
+      if (!name || !name.trim()) return;
+      const asObj = getActiveAs();
+      asObj.members.push({ id: "am_" + Date.now(), name: name.trim() });
+      await storageAdapter.save(state);
+      renderAsView();
+    });
+
+    document.getElementById("asAttendanceTableContainer").addEventListener("click", async (e) => {
+      const mId = e.target.getAttribute("data-as-member");
+      const st = e.target.getAttribute("data-as-status");
+      if (mId && st) {
+        const asObj = getActiveAs();
+        const d = state.asSessionDate || todayISO();
+        if (!asObj.attendanceByDate) asObj.attendanceByDate = {};
+        if (!asObj.attendanceByDate[d]) asObj.attendanceByDate[d] = {};
+        asObj.attendanceByDate[d][mId] = asObj.attendanceByDate[d][mId] === st ? "" : st;
+        await storageAdapter.save(state);
+        renderAsView();
+      }
+    });
+
+    document.getElementById("toggleAddCompBtn").addEventListener("click", () => {
+      const f = document.getElementById("addCompForm");
+      f.style.display = f.style.display === "none" ? "block" : "none";
+      document.getElementById("newCompDate").value = state.asSessionDate || todayISO();
+    });
+
+    document.getElementById("saveNewCompBtn").addEventListener("click", async () => {
+      const title = document.getElementById("newCompTitle").value.trim();
+      if (!title) return;
+      const asObj = getActiveAs();
+      if (!asObj.competitions) asObj.competitions = [];
+      asObj.competitions.push({
+        id: "comp_" + Date.now(),
+        date: document.getElementById("newCompDate").value || todayISO(),
+        location: document.getElementById("newCompLocation").value.trim(),
+        title,
+        notes: document.getElementById("newCompNotes").value.trim()
+      });
+      document.getElementById("newCompTitle").value = "";
+      document.getElementById("newCompLocation").value = "";
+      document.getElementById("newCompNotes").value = "";
+      document.getElementById("addCompForm").style.display = "none";
+      await storageAdapter.save(state);
+      renderAsView();
+    });
+
+    document.getElementById("asCompetitionsList").addEventListener("click", async (e) => {
+      const idx = e.target.getAttribute("data-del-comp");
+      if (idx !== null) {
+        const asObj = getActiveAs();
+        asObj.competitions.splice(parseInt(idx, 10), 1);
+        await storageAdapter.save(state);
+        renderAsView();
+      }
+    });
+
+    document.getElementById("asAnnualPlanContainer").addEventListener("change", async (e) => {
+      const asObj = getActiveAs();
+      const tIdx = e.target.getAttribute("data-plan-theme");
+      if (tIdx !== null) {
+        asObj.annualPlan[parseInt(tIdx, 10)].theme = e.target.value;
+        await storageAdapter.save(state);
+      }
+      const gIdx = e.target.getAttribute("data-plan-goal");
+      if (gIdx !== null) {
+        asObj.annualPlan[parseInt(gIdx, 10)].goal = e.target.value;
+        await storageAdapter.save(state);
+      }
+    });
+
+    // Export / Import / Reset JSON
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `assistant-eps-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.classes && parsed.asList) {
+            state = parsed;
+            await storageAdapter.save(state);
+            renderAll();
+            showBanner("Sauvegarde importée avec succès.");
+          } else {
+            showBanner("Format de fichier JSON non reconnu.");
+          }
+        } catch (err) {
+          showBanner("Erreur lors de la lecture du fichier JSON.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", async () => {
+      state = createDefaultState();
+      await storageAdapter.save(state);
+      renderAll();
+      showBanner("Données réinitialisées.");
     });
   }
 
-  function buildBriefingScript() {
-    const scope = state.settings.voiceScope || "all";
-    const dateStr = state.selectedDate;
-    const isHoliday = state.holidays.includes(dateStr);
-    const parts = ["Briefing du jour."];
+  /* =========================================================
+     INITIALISATION
+     ========================================================= */
+  async function init() {
+    try {
+      const loaded = await storageAdapter.load();
+      state = (loaded && loaded.schemaVersion === 2) ? loaded : createDefaultState();
+      if (!loaded || loaded.schemaVersion !== 2) await storageAdapter.save(state);
+      bindEvents();
+      renderAll();
+    } catch (err) {
+      showBanner("Erreur au démarrage : " + (err && err.message ? err.message : err));
+    }
+  }
 
-    if (isHoliday) {
-      parts.push("Journée fériée, en vacances ou banalisée.");
-    } else if (scope === "all" || scope === "agenda") {
-      const slots = state.slotsByDate[dateStr] || [];
-      if (slots.length === 0) {
-        parts.push("
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
